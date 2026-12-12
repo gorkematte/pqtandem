@@ -315,8 +315,9 @@ The code is tested in three layers: tests that need no provider, integration tes
 | --- | --- | --- |
 | `interop.yml` | Push, pull request, manual | Formatting, lints, the Python adapter tests and all Rust tests including the ignored ones, on Ubuntu 24.04 and Windows 2025. On Linux it builds and keeps the release files. Each operating system exports a public case, and the other verifies it on the older JDK and compares the SHA-256 receipts. |
 | `pqc-matrix.yml` | Manual only | Builds OpenSSL 3.5.10 and 4.1.1 from checksum-pinned archives. Expects 36 OpenSSL passes, 12 JDK and OpenSSL passes and four stateful signature cases. |
+| `pages.yml` | Push to `main` that changes `site/` or the workflow file, manual | Publishes the `site/` directory, the project website, with GitHub Pages. It runs no tests. |
 
-Both workflows use Rust 1.93.1. `interop.yml` pins Temurin 25.0.3+9 and 25.0.4+7, and `pqc-matrix.yml` pins Temurin 25.0.4+7 and a checksum-verified Bouncy Castle 1.87 JAR. The GitHub Actions they use are pinned by commit hash.
+The two test workflows use Rust 1.93.1. `interop.yml` pins Temurin 25.0.3+9 and 25.0.4+7, and `pqc-matrix.yml` pins Temurin 25.0.4+7 and a checksum-verified Bouncy Castle 1.87 JAR. The GitHub Actions in all three workflows are pinned by commit hash.
 
 ### Release files
 

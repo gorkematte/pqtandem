@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQTandem: post-quantum catalog and interoperability tests</title>
+<meta name="description" content="A Rust library and command-line tool that lists post-quantum algorithms with their sources and tests whether two installed implementations can use each other's keys, signatures and ciphertexts.">
+<meta name="color-scheme" content="light">
+<!-- The page loads nothing from another site: no scripts, no images, only its own fonts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PQTandem">
+<meta property="og:description" content="A Rust library and command-line tool that lists post-quantum algorithms with their sources and tests whether two installed implementations can use each other's keys, signatures and ciphertexts.">
+<meta property="og:url" content="https://gorkematte.github.io/pqtandem/">
+<link rel="canonical" href="https://gorkematte.github.io/pqtandem/">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/literata-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Literata and JetBrains Mono, SIL Open Font License 1.1. See fonts/README.txt. */
+@font-face{font-family:"Literata";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/literata-regular.woff2") format("woff2")}
+@font-face{font-family:"Literata";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/literata-semibold.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/jetbrains-mono-regular.woff2") format("woff2")}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#ffffff;color:#1a1a1a;font-family:"Literata",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.6;overflow-wrap:break-word}
+a{color:#1b4b8f}
+a:hover{color:#0e2f5e}
+p,h1,h2,ul,ol,pre{margin:0}
+strong{font-weight:600}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,Menlo,monospace;font-variant-ligatures:none}
+code{font-size:.86em;white-space:nowrap}
+pre code{font-size:inherit;white-space:inherit}
+
+.skip{position:absolute;left:-9999px;top:8px;padding:6px 10px;background:#ffffff;border:1px solid #1a1a1a}
+.skip:focus{left:16px}
+
+.page{box-sizing:border-box;max-width:900px;margin:0 auto;padding:0 32px 72px}
+
+.masthead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 32px;padding:14px 0 10px;border-bottom:1px solid #1a1a1a}
+.brand,.brand:hover{padding:10px 0;font-size:20px;font-weight:600;color:#1a1a1a;text-decoration:none}
+.masthead nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15.5px}
+.masthead nav a,.links a,.footer a{padding:10px 0}
+
+h1{font-size:46px;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+h2{font-size:26px;line-height:1.25;font-weight:600}
+ul,ol{padding-left:22px}
+li+li{margin-top:8px}
+pre{overflow-x:auto;padding:14px 18px;background:#f6f6f4;border:1px solid #d9d9d6;font-size:13.5px;line-height:1.7;white-space:pre}
+.dim{color:#555555}
+.note{font-size:15.5px;color:#444444}
+
+.hero{padding-top:56px}
+.hero>*+*{margin-top:18px}
+.hero>p{max-width:760px}
+.meta{font-size:13.5px;color:#555555}
+.lead{font-size:21px;line-height:1.5}
+.hero>.install{margin-top:28px}
+.install>*+*{margin-top:8px}
+.install pre{font-size:14.5px}
+.label{font-size:14px;line-height:1.6;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#555555}
+.links{display:flex;flex-wrap:wrap;gap:0 28px;font-size:16px}
+
+.section{margin-top:48px;padding-top:24px;border-top:1px solid #1a1a1a}
+.hero+.section{margin-top:44px}
+.section>*+*{margin-top:16px}
+
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px;line-height:1.5}
+th,td{padding:10px 18px 10px 0;border-bottom:1px solid #d9d9d6;text-align:left;vertical-align:top;font-weight:400}
+thead th{border-bottom:1px solid #1a1a1a;font-weight:600}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+.commands,.example{min-width:660px}
+.pairs{min-width:560px}
+.coverage{min-width:700px}
+.commands thead th:nth-child(1),.pairs thead th:nth-child(1){width:22%}
+.commands thead th:nth-child(2){width:45%}
+.commands thead th:nth-child(3){width:33%}
+.pairs thead th:nth-child(2){width:78%}
+.example thead th:nth-child(1){width:26%}
+.example thead th:nth-child(2){width:24%}
+.example thead th:nth-child(3){width:50%}
+.coverage thead th:nth-child(1){width:31%}
+.coverage thead th:nth-child(2){width:35%}
+.coverage thead th:nth-child(3){width:34%}
+
+.footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 32px;margin-top:56px;padding-top:12px;border-top:1px solid #1a1a1a;font-size:15px;color:#444444}
+.footer p{padding:10px 0}
+.footer div{display:flex;flex-wrap:wrap;gap:0 22px}
+
+/* Narrow screens: a three-column table becomes one block per row, each cell under its column name. */
+@media (max-width:780px){
+  .commands,.example,.coverage,.pairs{min-width:0}
+  .pairs thead th:nth-child(1){width:auto}
+  .pairs th:first-child{white-space:nowrap}
+  .cards thead{display:none}
+  .cards,.cards tbody,.cards tr,.cards th,.cards td{display:block}
+  .cards th,.cards td{padding:0;border:0}
+  .cards tr{padding:14px 0;border-bottom:1px solid #d9d9d6}
+  .cards tr:first-child{padding-top:0}
+  .cards tr:last-child{padding-bottom:0;border-bottom:0}
+  .cards th{font-size:17px}
+  .cards td{margin-top:8px}
+  .cards td::before{content:attr(data-label);display:block;font-size:12.5px;line-height:1.6;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#555555}
+}
+@media (max-width:600px){
+  .page{padding:0 20px 56px}
+  .masthead nav{gap:0 18px;font-size:15px}
+  .masthead nav a{padding:8px 0}
+  .hero{padding-top:40px}
+  h1{font-size:38px}
+  h2{font-size:23px}
+  .lead{font-size:19px}
+  .section{margin-top:40px}
+  .hero+.section{margin-top:36px}
+  .footer{margin-top:44px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page" id="top">
+
+<header class="masthead">
+<a class="brand" href="#top">PQTandem</a>
+<nav aria-label="Sections">
+<a href="#commands">Commands</a>
+<a href="#results">Results</a>
+<a href="#example">Example</a>
+<a href="#coverage">Coverage</a>
+<a href="#limits">Limits</a>
+<a href="#docs">Documentation</a>
+<a href="https://github.com/gorkematte/pqtandem">GitHub</a>
+</nav>
+</header>
+
+<main id="content">
+
+<section class="hero">
+<p class="meta mono">pqtandem 0.2.0 · Apache-2.0 · Rust 1.93 or newer</p>
+<h1>PQTandem</h1>
+<p class="lead">A Rust library and command-line tool that lists post-quantum algorithms with their sources and tests whether two installed implementations can use each other's keys, signatures and ciphertexts.</p>
+<p>It runs the OpenSSL, JDK, liboqs and Bouncy Castle installations you already have and writes one JSON report per test. It works offline and needs no account or server.</p>
+<div class="install">
+<h2 class="label">Install</h2>
+<pre tabindex="0"><code>cargo install pqtandem --locked</code></pre>
+<p class="note">From a checkout, build with <code>cargo build --locked --release</code>. PQTandem does not install the providers. It runs what is on the machine.</p>
+</div>
+<p class="links">
+<a href="https://github.com/gorkematte/pqtandem">Source and releases on GitHub</a>
+<a href="https://crates.io/crates/pqtandem">Crate on crates.io</a>
+<a href="https://docs.rs/pqtandem">API reference on docs.rs</a>
+</p>
+</section>
+
+<section class="section" id="problem">
+<h2>The problem</h2>
+<p>Two systems that support the same algorithm cannot necessarily use each other's keys and signatures. Post-quantum algorithms are new in the libraries, and two implementations of one algorithm can differ in the details.</p>
+<ul>
+<li><strong>A version number is not enough.</strong> Two JDK versions can both support ML-DSA-65 and still encode a private key differently by default.</li>
+<li><strong>A one-way test misleads.</strong> The upgrade direction can work while the rollback direction does not.</li>
+<li><strong>Support depends on the installation.</strong> The measured OpenSSL 3.0.13 installation lists none of the 18 tested parameter sets.</li>
+<li><strong>The source of a failure is unclear.</strong> A manual trial rarely shows whether the producing side, the consuming side or the test setup failed.</li>
+</ul>
+</section>
+
+<section class="section" id="how">
+<h2>How it works</h2>
+<p>PQTandem does no cryptography itself. It starts each installation's own tool, hands what one side produced to the other, and records what happened.</p>
+<ol>
+<li>One side generates a fresh key pair and signs a message. For a KEM the peer encapsulates to that public key.</li>
+<li>The other side verifies the signature, and it is checked separately that a changed message is refused. For a KEM the two secrets are compared.</li>
+<li>The roles swap and the same steps run in the other direction.</li>
+</ol>
+<p>Only public keys, signatures and ciphertexts cross between the two sides. Each private key stays with the installation that generated it. <code>compare</code> adds one step: it tests whether the other JDK can import and use the private key. Reports hold no secret material.</p>
+</section>
+
+<section class="section" id="commands">
+<h2>Commands</h2>
+<p>Each of the eight commands answers one question.</p>
+<div class="scroll">
+<table class="cards commands">
+<thead>
+<tr><th scope="col">Command</th><th scope="col">Question answered</th><th scope="col">Requirements</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><code>catalog</code></th><td data-label="Question answered">Which schemes, standards, submissions and parameter sets are recorded?</td><td data-label="Requirements">PQTandem alone</td></tr>
+<tr><th scope="row"><code>probe-openssl</code></th><td data-label="Question answered">Can two OpenSSL installations verify each other's signatures and reach the same 32-byte secret?</td><td data-label="Requirements">Two OpenSSL executables</td></tr>
+<tr><th scope="row"><code>probe-jdk-openssl</code></th><td data-label="Question answered">Can Java and OpenSSL verify each other's ML-DSA signatures and reach the same secret with ML-KEM?</td><td data-label="Requirements">A full JDK and an OpenSSL executable</td></tr>
+<tr><th scope="row"><code>probe-oqs</code></th><td data-label="Question answered">Which KEM and signature identifiers actually work in this liboqs build?</td><td data-label="Requirements">Python 3.9 or newer, a C compiler, the liboqs library and its headers</td></tr>
+<tr><th scope="row"><code>probe-stateful</code></th><td data-label="Question answered">Can this Bouncy Castle build sign and verify with LMS, HSS, XMSS and XMSS^MT?</td><td data-label="Requirements">A full JDK and a <code>bcprov</code> JAR</td></tr>
+<tr><th scope="row"><code>compare</code></th><td data-label="Question answered">Can one JDK use the other JDK's ML-DSA-65 key?</td><td data-label="Requirements">Two full JDKs</td></tr>
+<tr><th scope="row"><code>export-case</code></th><td data-label="Question answered">How is a public test file written that another machine can verify?</td><td data-label="Requirements">A full JDK</td></tr>
+<tr><th scope="row"><code>verify-case</code></th><td data-label="Question answered">Does this JDK verify the signature in the file the other side sent?</td><td data-label="Requirements">A full JDK</td></tr>
+</tbody>
+</table>
+</div>
+<p>The catalog is a snapshot of 12 December 2026 with 123 family records: the 69 original NIST first-round submissions, the 40 additional signature submissions, the final FIPS families, stateful signatures, and selected ISO/IEC and Korean KpqC schemes. Every record has a status and sources.</p>
+<pre tabindex="0"><code>pqtandem catalog &gt; catalog.json
+pqtandem probe-openssl --left /opt/openssl-3.5/bin/openssl --right /opt/openssl-4.1/bin/openssl
+pqtandem probe-jdk-openssl --jdk /opt/jdk-25 --openssl /opt/openssl-3.5/bin/openssl
+pqtandem compare --left-jdk /opt/jdk-25.0.3 --right-jdk /opt/jdk-25.0.4</code></pre>
+<p class="note">Replace the paths with your own installations.</p>
+</section>
+
+<section class="section" id="results">
+<h2>Reading a result</h2>
+<p>Every test command writes one JSON report to standard output. Each row names an algorithm, a direction, a status, the step where the test stopped and the reason.</p>
+<pre tabindex="0"><code>{
+  "schema_version": 1,
+  "operation": "probe-openssl",
+  "left_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "right_version": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+  <span class="dim">…</span>
+  "summary": { "pass": 36, "incompatible": 0, "unsupported": 0, "error": 0 },
+  "rows": [
+    { "algorithm": "ML-KEM-512", "from": "left", "to": "right",
+      "status": "pass", "stage": "complete", "detail": null },
+    <span class="dim">…</span>
+  ],
+  "pqtandem_version": "0.2.0",
+  "started_at": "2026-12-12T01:02:45Z"
+}</code></pre>
+<p class="note">An excerpt of the recorded report for OpenSSL 3.5.10 and 4.1.1. The digest, provider and <code>same_executable</code> fields and the other 35 rows are left out here.</p>
+<div class="scroll">
+<table class="pairs">
+<thead>
+<tr><th scope="col">Row status</th><th scope="col">Meaning</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><code>pass</code></th><td>Every step completed, including the refusal of a changed message.</td></tr>
+<tr><th scope="row"><code>incompatible</code></th><td>The side that received the peer's public key, signature or ciphertext refused it or reached a different result.</td></tr>
+<tr><th scope="row"><code>unsupported</code></th><td>The profile is absent from an installation's algorithm list.</td></tr>
+<tr><th scope="row"><code>error</code></th><td>The test is incomplete: a missing executable, a failure on the side that owns the key, a crash, or a process stopped at the time limit.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll">
+<table class="pairs">
+<thead>
+<tr><th scope="col">Exit code</th><th scope="col">Meaning</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><code>0</code></th><td>Every tested direction passed.</td></tr>
+<tr><th scope="row"><code>1</code></th><td>At least one direction is incompatible, and the evidence is complete.</td></tr>
+<tr><th scope="row"><code>2</code></th><td>The evidence is incomplete, or the arguments were invalid. An incomplete test takes precedence over an incompatibility.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Provider processes run under a time limit: 120 seconds by default, and 180 seconds per profile in the liboqs sweep. A provider that does not answer cannot hold a test open.</p>
+</section>
+
+<section class="section" id="example">
+<h2>Example finding: a JDK rollback</h2>
+<p>A service upgrades its JDK and writes a signing key. If the team rolls the service back, can the old JDK load that key and sign again? In the measured pair it cannot.</p>
+<div class="scroll">
+<table class="cards example">
+<thead>
+<tr><th scope="col">Producer → consumer</th><th scope="col">Requested private-key encoding</th><th scope="col">Observed result</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">25.0.3+9 → 25.0.4+7</th><td data-label="Requested private-key encoding">Provider default</td><td data-label="Observed result">The consumer verified the signature, imported the private key and signed again.</td></tr>
+<tr><th scope="row">25.0.4+7 → 25.0.3+9</th><td data-label="Requested private-key encoding">Provider default</td><td data-label="Observed result">The signature verified. Private-key import failed with <code>InvalidKeySpecException</code>.</td></tr>
+<tr><th scope="row">25.0.4+7 ↔ 25.0.4+7</th><td data-label="Requested private-key encoding">Provider default</td><td data-label="Observed result">Both directions passed.</td></tr>
+<tr><th scope="row">25.0.3+9 ↔ 25.0.4+7</th><td data-label="Requested private-key encoding"><code>expandedKey</code></td><td data-label="Observed result">Both directions passed.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Both versions support ML-DSA-65. JDK 25.0.4 changed the default inner encoding of an ML-DSA PKCS#8 private key from <code>expandedKey</code> to <code>seed</code>. Public signature verification passes in both directions, so a one-way test would not show the difference.</p>
+<p>The result was observed with the stock Eclipse Temurin builds on Windows x64 and Ubuntu 24.04 x64. It is specific to these versions, this provider and these settings. <a href="https://github.com/gorkematte/pqtandem/blob/main/examples/reports/temurin-25.0.3-25.0.4.json">Recorded comparison</a></p>
+</section>
+
+<section class="section" id="coverage">
+<h2>Measured coverage</h2>
+<p>The repository keeps nine recorded reports. Seven pass, one documents an unsupported installation and one documents the JDK rollback incompatibility.</p>
+<div class="scroll">
+<table class="cards coverage">
+<thead>
+<tr><th scope="col">Measured environment</th><th scope="col">Operation</th><th scope="col">Result</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">OpenSSL 3.5.10 ↔ 4.1.1</th><td data-label="Operation">18 FIPS parameter sets, both directions</td><td data-label="Result">36 of 36 passed</td></tr>
+<tr><th scope="row">Temurin 25.0.4+7 ↔ OpenSSL 3.5.10</th><td data-label="Operation">Three ML-DSA and three ML-KEM sets, both directions</td><td data-label="Result">12 of 12 passed</td></tr>
+<tr><th scope="row">OpenSSL 3.0.13 ↔ 3.5.10</th><td data-label="Operation">The same 18 sets, both directions</td><td data-label="Result">36 directions <code>unsupported</code>: the older installation does not list these algorithms</td></tr>
+<tr><th scope="row">Bouncy Castle 1.87 on Temurin 25.0.4+7</th><td data-label="Operation">Signing and verification with LMS, HSS, XMSS and XMSS^MT</td><td data-label="Result">4 of 4 passed</td></tr>
+<tr><th scope="row">Bouncy Castle 1.87 on OpenJDK 17.0.20.1</th><td data-label="Operation">The same four cases</td><td data-label="Result">4 of 4 passed</td></tr>
+<tr><th scope="row">liboqs 0.17.0, default build</th><td data-label="Operation">31 KEM and 293 stateless signature identifiers</td><td data-label="Result">All passed</td></tr>
+<tr><th scope="row">liboqs 0.17.0, supplemental build</th><td data-label="Operation">10 Classic McEliece KEM and 70 stateful signature identifiers</td><td data-label="Result">All passed</td></tr>
+<tr><th scope="row">HSS verification with Bouncy Castle 1.87</th><td data-label="Operation">Seven two-level HSS profiles</td><td data-label="Result">7 of 7 passed, and the file digests match the liboqs results</td></tr>
+<tr><th scope="row">Temurin 25.0.3+9 ↔ 25.0.4+7</th><td data-label="Operation">ML-DSA-65 upgrade and rollback</td><td data-label="Result"><code>incompatible</code>: the signature verified, but the older JDK could not import the newer default private key</td></tr>
+</tbody>
+</table>
+</div>
+<p>Across the two liboqs builds 404 distinct identifiers passed: 41 KEM, 293 stateless signature and 70 stateful signature identifiers. These are provider identifiers, and several can be variants of one family. The measurements were taken on 12 December 2026 with synthetic test inputs. <a href="https://github.com/gorkematte/pqtandem/blob/main/examples/reports/README.md">Recorded reports and how to replay them</a></p>
+</section>
+
+<section class="section" id="limits">
+<h2>Out of scope</h2>
+<p>PQTandem produces evidence at the level of a cryptographic primitive. It does not show that a system as a whole is secure or ready to migrate.</p>
+<ul>
+<li><strong>Protocols and applications are not tested.</strong> TLS negotiation, certificate validation and the rollback of an application as a whole are out of scope.</li>
+<li><strong>Results are specific to the measured installation.</strong> A report holds for that version, provider, algorithm and setting.</li>
+<li><strong>It is not a security assessment.</strong> A passing row shows that two installations can use each other's output, not that an implementation is secure.</li>
+<li><strong>The catalog is not a recommendation.</strong> A scheme's presence means neither that its use is recommended nor that an implementation of it was tested.</li>
+<li><strong>Private-key transfer is measured in one place.</strong> Only <code>compare</code> tests it, for ML-DSA-65 between JDKs.</li>
+<li><strong>liboqs stateful signatures are verified only.</strong> The test uses public vectors.</li>
+</ul>
+</section>
+
+<section class="section" id="docs">
+<h2>Documentation</h2>
+<ul>
+<li><a href="https://github.com/gorkematte/pqtandem/blob/main/docs/OVERVIEW.md">Overview</a>. The problem, the features, the measured coverage and the limits.</li>
+<li><a href="https://github.com/gorkematte/pqtandem/blob/main/docs/ARCHITECTURE.md">Architecture</a>. Modules and adapters, the two-way exchange, result classification, the report schema and the release pipeline.</li>
+<li><a href="https://github.com/gorkematte/pqtandem#readme">README</a>. Commands, prerequisites and exit codes.</li>
+<li><a href="https://github.com/gorkematte/pqtandem/blob/main/CHANGELOG.md">Release notes</a>. The changes in each version.</li>
+<li><a href="https://docs.rs/pqtandem">API reference</a>. The Rust library on docs.rs.</li>
+<li><a href="https://github.com/gorkematte/pqtandem/blob/main/CONTRIBUTING.md">Contributing</a>. The checks to run before a pull request, and how to contribute a scheme or a measurement.</li>
+<li><a href="https://github.com/gorkematte/pqtandem/blob/main/SECURITY.md">Security policy</a>. How to report a vulnerability.</li>
+</ul>
+</section>
+
+</main>
+
+<footer class="footer">
+<p>PQTandem 0.2.0. Open source under the Apache-2.0 license.</p>
+<div>
+<a href="https://github.com/gorkematte/pqtandem">GitHub</a>
+<a href="https://crates.io/crates/pqtandem">crates.io</a>
+<a href="https://docs.rs/pqtandem">docs.rs</a>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

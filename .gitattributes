@@ -6,3 +6,5 @@
 /tests/fixtures/legacy-public-case.json -text
 # liboqs verification receipts identify the exact public-vector bytes.
 examples/oqs-vectors/**/*.rsp -text
+# The website's font files are binary.
+/site/fonts/*.woff2 -text

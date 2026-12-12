@@ -8,6 +8,7 @@ description = "Catalog post-quantum algorithms and test signature and KEM intero
 license = "Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/gorkematte/pqtandem"
+homepage = "https://gorkematte.github.io/pqtandem/"
 documentation = "https://docs.rs/pqtandem"
 keywords = ["post-quantum", "cryptography", "interoperability", "kem", "testing"]
 categories = ["cryptography", "development-tools::testing", "command-line-utilities"]
