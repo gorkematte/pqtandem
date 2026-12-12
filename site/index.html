@@ -27,7 +27,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#ffffff;color:#1a1a1a;font-family:"Literata",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.6;overflow-wrap:break-word}
 a{color:#1b4b8f}
 a:hover{color:#0e2f5e}
-p,h1,h2,ul,ol,pre{margin:0}
+p,h1,h2,h3,h4,ul,ol,pre,dl,dd{margin:0}
 strong{font-weight:600}
 code,pre,.mono{font-family:"JetBrains Mono",Consolas,Menlo,monospace;font-variant-ligatures:none}
 code{font-size:.86em;white-space:nowrap}
@@ -65,6 +65,17 @@ pre{overflow-x:auto;padding:14px 18px;background:#f6f6f4;border:1px solid #d9d9d
 .section{margin-top:48px;padding-top:24px;border-top:1px solid #1a1a1a}
 .hero+.section{margin-top:44px}
 .section>*+*{margin-top:16px}
+.section>h3{margin-top:24px}
+h3{font-size:21px;line-height:1.3;font-weight:600}
+
+/* Scenarios: one block per situation, a hairline above each. */
+.scenarios>*+*{margin-top:22px}
+.scenario{padding-top:18px;border-top:1px solid #d9d9d6}
+.scenario>*+*{margin-top:6px}
+.sector{font-size:12.5px;line-height:1.6;letter-spacing:.06em;text-transform:uppercase;color:#555555}
+.scenario h4{font-size:18px;line-height:1.4;font-weight:600}
+.scenario dl{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;font-size:15.5px;line-height:1.5}
+.scenario dt{font-weight:600}
 
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px;line-height:1.5}
@@ -111,6 +122,7 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
   .hero{padding-top:40px}
   h1{font-size:38px}
   h2{font-size:23px}
+  h3{font-size:19px}
   .lead{font-size:19px}
   .section{margin-top:40px}
   .hero+.section{margin-top:36px}
@@ -127,7 +139,7 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 <nav aria-label="Sections">
 <a href="#commands">Commands</a>
 <a href="#results">Results</a>
-<a href="#example">Example</a>
+<a href="#example">Examples</a>
 <a href="#coverage">Coverage</a>
 <a href="#limits">Limits</a>
 <a href="#docs">Documentation</a>
@@ -252,7 +264,9 @@ pqtandem compare --left-jdk /opt/jdk-25.0.3 --right-jdk /opt/jdk-25.0.4</code></
 </section>
 
 <section class="section" id="example">
-<h2>Example finding: a JDK rollback</h2>
+<h2>Examples</h2>
+<p>One measured finding from the recorded reports, then six situations from different industries in which a team would run PQTandem.</p>
+<h3>Measured: a JDK rollback</h3>
 <p>A service upgrades its JDK and writes a signing key. If the team rolls the service back, can the old JDK load that key and sign again? In the measured pair it cannot.</p>
 <div class="scroll">
 <table class="cards example">
@@ -269,6 +283,76 @@ pqtandem compare --left-jdk /opt/jdk-25.0.3 --right-jdk /opt/jdk-25.0.4</code></
 </div>
 <p>Both versions support ML-DSA-65. JDK 25.0.4 changed the default inner encoding of an ML-DSA PKCS#8 private key from <code>expandedKey</code> to <code>seed</code>. Public signature verification passes in both directions, so a one-way test would not show the difference.</p>
 <p>The result was observed with the stock Eclipse Temurin builds on Windows x64 and Ubuntu 24.04 x64. It is specific to these versions, this provider and these settings. <a href="https://github.com/gorkematte/pqtandem/blob/main/examples/reports/temurin-25.0.3-25.0.4.json">Recorded comparison</a></p>
+<h3 id="scenarios">Scenarios from different industries</h3>
+<p>The organizations below are illustrative. The commands and what they check are real, and a result is quoted only where a recorded report exists.</p>
+<div class="scenarios">
+<article class="scenario">
+<p class="sector mono">Financial services</p>
+<h4>Java services and a partner's OpenSSL gateway</h4>
+<p>A payment processor's Java services sign settlement files with ML-DSA. A partner's gateway, built on OpenSSL, verifies them, and the two sides plan to agree keys with ML-KEM.</p>
+<dl>
+<dt>Run</dt>
+<dd><code>probe-jdk-openssl</code> with the services' JDK and the gateway's OpenSSL.</dd>
+<dt>Shows</dt>
+<dd>Whether each side accepts the other's signatures and both reach the same ML-KEM secret, in both directions. Temurin 25.0.4+7 and OpenSSL 3.5.10 passed 12 of 12.</dd>
+</dl>
+</article>
+<article class="scenario">
+<p class="sector mono">Telecommunications</p>
+<h4>Two OpenSSL generations in one network</h4>
+<p>An operator's older nodes run the OpenSSL 3.0 package of their Linux distribution, the newer ones OpenSSL 3.5. Before switching on ML-KEM and ML-DSA, the team checks which nodes can take part.</p>
+<dl>
+<dt>Run</dt>
+<dd><code>probe-openssl</code> with an older node's OpenSSL and a newer node's.</dd>
+<dt>Shows</dt>
+<dd><code>unsupported</code> where an installation does not list an algorithm, <code>incompatible</code> where one side refuses the other's output. The recorded OpenSSL 3.0.13 listed none of the 18 sets, so all 36 directions were <code>unsupported</code>.</dd>
+</dl>
+</article>
+<article class="scenario">
+<p class="sector mono">Automotive</p>
+<h4>A supplier and a vehicle maker with no shared systems</h4>
+<p>A supplier will sign control-unit software with ML-DSA-65 on Windows build servers. The vehicle maker verifies it on Linux with its own JDK, and neither side can open its systems to the other.</p>
+<dl>
+<dt>Run</dt>
+<dd>The supplier runs <code>export-case</code> and sends the file. The vehicle maker runs <code>verify-case</code> on it.</dd>
+<dt>Shows</dt>
+<dd>Whether the vehicle maker's JDK verifies the supplier's signature. Both receipts carry <code>case_sha256</code>, so the two sides can confirm that they checked the same bytes. The file holds no private key.</dd>
+</dl>
+</article>
+<article class="scenario">
+<p class="sector mono">Medical devices</p>
+<h4>Firmware signed with hash-based signatures</h4>
+<p>A device maker plans to sign firmware with HSS on a Java signing server that uses Bouncy Castle. The devices verify the signatures with liboqs.</p>
+<dl>
+<dt>Run</dt>
+<dd><code>probe-stateful</code> with the server's JDK and <code>bcprov</code> JAR, then <code>probe-oqs</code> with the devices' liboqs build and <code>--stateful-vectors</code>.</dd>
+<dt>Shows</dt>
+<dd>Whether Bouncy Castle signs and verifies LMS, HSS, XMSS and XMSS^MT, and whether liboqs accepts the public vectors, among them HSS signatures made with Bouncy Castle 1.87. In the recorded runs both did. liboqs is tested for verification only.</dd>
+</dl>
+</article>
+<article class="scenario">
+<p class="sector mono">Public sector</p>
+<h4>An inventory for a migration plan</h4>
+<p>A government security office is drafting its post-quantum migration plan and has to name algorithms and parameter sets in procurement documents.</p>
+<dl>
+<dt>Run</dt>
+<dd><code>catalog</code>. It needs no provider and no network.</dd>
+<dt>Shows</dt>
+<dd>All 123 scheme families, each with its sources and a status such as final FIPS standard, selected for standardization, merged or withdrawn, plus the 18 final FIPS parameter sets and the six SP 800-230 draft sets. The catalog records publications. It is not a recommendation.</dd>
+</dl>
+</article>
+<article class="scenario">
+<p class="sector mono">Software vendors</p>
+<h4>A release gate for every dependency update</h4>
+<p>A vendor ships an appliance with OpenSSL and a JDK inside. Each dependency update runs PQTandem in the build pipeline against the versions already in the field.</p>
+<dl>
+<dt>Run</dt>
+<dd><code>probe-openssl</code> and <code>compare</code>, the shipped version against the new one.</dd>
+<dt>Shows</dt>
+<dd>The exit code: <code>0</code> lets the build continue, <code>1</code> stops it on an incompatibility and <code>2</code> stops it because the evidence is incomplete. With the JDK pair measured above, <code>compare</code> returns <code>1</code>, so the gate would have stopped that update.</dd>
+</dl>
+</article>
+</div>
 </section>
 
 <section class="section" id="coverage">
