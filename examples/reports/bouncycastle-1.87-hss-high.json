@@ -1,0 +1,57 @@
+{
+  "checks": [
+    "verify_vector",
+    "reject_changed_message",
+    "reject_changed_parent_signature"
+  ],
+  "java_version": "25.0.4+7-LTS",
+  "operation": "verify-hss-vectors",
+  "provider": "BC",
+  "provider_version": "1.87",
+  "results": [
+    {
+      "profile": "LMS_SHA256_H15_W8_H5_W8",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file_sha256": "e61d4a62737f32d742a18e1c30a0e4167f231340a0ba1f8d6108841904427c92"
+    },
+    {
+      "profile": "LMS_SHA256_H15_W8_H10_W8",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file_sha256": "e539b6c9fffaf379fc719c57ad4330356ff0f18f8ffd6591deccfe1ff2f19f59"
+    },
+    {
+      "profile": "LMS_SHA256_H15_W8_H15_W8",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file_sha256": "5e93a2914181f50e74a794989b48dacdad73af4809ad489ee2142b6d99448deb"
+    },
+    {
+      "profile": "LMS_SHA256_H20_W8_H5_W8",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file_sha256": "4ab466cec266f91938699a9d9510a098f457d8edb6ee878b44c8088a9ebe9eb2"
+    },
+    {
+      "profile": "LMS_SHA256_H20_W8_H10_W8",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file_sha256": "9999989cf8411f78f44566f1b560856530f1dec5c029088fc1d7f313ff0949d8"
+    },
+    {
+      "profile": "LMS_SHA256_H20_W8_H15_W8",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file_sha256": "95657083ce5c66433dedd688611be1b128e137db232fd1e71455a869dded6658"
+    },
+    {
+      "profile": "LMS_SHA256_H20_W8_H20_W8",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file_sha256": "c5e6bccd334fafa44fd06151697dd3e3188fc6aeca80471f894dae422150787a"
+    }
+  ],
+  "schema_version": 1,
+  "status": "pass"
+}

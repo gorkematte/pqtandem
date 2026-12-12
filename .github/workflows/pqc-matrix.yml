@@ -1,0 +1,62 @@
+name: PQTandem OpenSSL profile matrix
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  exchange:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the two OpenSSL fixtures
+        run: |
+          bash .github/scripts/build-test-openssl.sh 3.5.10 "$RUNNER_TEMP/left"
+          bash .github/scripts/build-test-openssl.sh 4.1.1 "$RUNNER_TEMP/right"
+      - name: Install the Java implementation
+        id: jdk
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25.0.4+7
+      - name: Test every finalized FIPS 203, 204 and 205 profile
+        run: |
+          rustup toolchain install 1.93.1 --profile minimal
+          cargo +1.93.1 run --locked -- probe-openssl \
+            --left "$RUNNER_TEMP/left/openssl-3.5.10/apps/openssl" \
+            --right "$RUNNER_TEMP/right/openssl-4.1.1/apps/openssl" > openssl-report.json
+          python3 - <<'PY'
+          import json
+          with open("openssl-report.json") as f:
+              report = json.load(f)
+          assert report["summary"]["pass"] == 36
+          assert len({(r["algorithm"], r["from"], r["to"]) for r in report["rows"]}) == 36
+          PY
+      - name: Exchange the six JDK and OpenSSL parameter sets
+        env:
+          JDK: ${{ steps.jdk.outputs.path }}
+        run: |
+          cargo +1.93.1 run --locked -- probe-jdk-openssl --jdk "$JDK" \
+            --openssl "$RUNNER_TEMP/left/openssl-3.5.10/apps/openssl" > cross-report.json
+          python3 -c 'import json; assert json.load(open("cross-report.json"))["summary"]["pass"] == 12'
+      - name: Check four stateful signature families with Bouncy Castle
+        env:
+          JDK: ${{ steps.jdk.outputs.path }}
+        run: |
+          jar="$RUNNER_TEMP/bcprov-jdk18on-1.87.jar"
+          curl --fail --silent --show-error --location --retry 3 -o "$jar" \
+            https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.87/bcprov-jdk18on-1.87.jar
+          echo "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa  $jar" | sha256sum --check
+          cargo +1.93.1 run --locked -- probe-stateful --jdk "$JDK" --bc-jar "$jar" > stateful-report.json
+          python3 -c 'import json; r = json.load(open("stateful-report.json")); assert len(r["cases"]) == 4 and all(x["status"] == "pass" for x in r["cases"])'
+      - name: Retain the observed outcomes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openssl-profile-results
+          path: |
+            openssl-report.json
+            cross-report.json
+            stateful-report.json
+          if-no-files-found: ignore

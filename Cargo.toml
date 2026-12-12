@@ -1,0 +1,37 @@
+[package]
+name = "pqtandem"
+version = "0.2.0"
+edition = "2024"
+# The toolchain exercised by the CI workflows. Older toolchains are untested.
+rust-version = "1.93"
+description = "Catalog post-quantum algorithms and test signature and KEM interoperability with installed providers"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/gorkematte/pqtandem"
+documentation = "https://docs.rs/pqtandem"
+keywords = ["post-quantum", "cryptography", "interoperability", "kem", "testing"]
+categories = ["cryptography", "development-tools::testing", "command-line-utilities"]
+publish = ["crates-io"]
+include = [
+    "/src/**",
+    "/adapters/jdk/*.java",
+    "/adapters/bc/*.java",
+    "/adapters/oqs/*.py",
+    "/adapters/oqs/*.c",
+    "/tests/**",
+    "/examples/**",
+    "/docs/*.md",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/CONTRIBUTING.md",
+    "/SECURITY.md",
+    "/LICENSE",
+    "/Cargo.lock",
+]
+
+[dependencies]
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"

@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "operation": "probe-openssl",
+  "left_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "right_version": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+  "left_executable_sha256": "4156de60584f8735a344396b038266ce079460c13235e7a6e9de11b937f6c685",
+  "right_executable_sha256": "0dbfa5fc29a833c26c5a155a33e56d0e4f77be20dc91b3610d7ac01c08fa5c70",
+  "left_providers": [
+    "default"
+  ],
+  "right_providers": [
+    "default"
+  ],
+  "same_executable": false,
+  "summary": {
+    "pass": 36,
+    "incompatible": 0,
+    "unsupported": 0,
+    "error": 0
+  },
+  "rows": [
+    {
+      "algorithm": "ML-KEM-512",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-KEM-512",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-KEM-1024",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-KEM-1024",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-DSA-44",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-DSA-44",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-DSA-87",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-DSA-87",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-192s",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-192s",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-192f",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-192f",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-256s",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-256s",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-256f",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-256f",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-128s",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-128s",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-192s",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-192s",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-192f",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-192f",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-256s",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-256s",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-256f",
+      "from": "left",
+      "to": "right",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-256f",
+      "from": "right",
+      "to": "left",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    }
+  ],
+  "pqtandem_version": "0.2.0",
+  "started_at": "2026-12-12T01:02:45Z"
+}

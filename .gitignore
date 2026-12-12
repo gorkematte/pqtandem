@@ -1,0 +1,5 @@
+/target/
+__pycache__/
+
+# Local working files. They are not part of the package.
+/private/

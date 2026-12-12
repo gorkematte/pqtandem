@@ -1,0 +1,1583 @@
+{
+  "checks": {
+    "kem": [
+      "keygen",
+      "encapsulate",
+      "decapsulate",
+      "compare_shared_secrets"
+    ],
+    "signature": [
+      "keygen",
+      "sign",
+      "verify",
+      "reject_changed_message"
+    ],
+    "stateful_signature": [
+      "verify_vector",
+      "reject_changed_message",
+      "reject_changed_parent_signature"
+    ]
+  },
+  "counts": {
+    "error": 0,
+    "fail": 0,
+    "not_tested": 0,
+    "pass": 80
+  },
+  "disabled": {
+    "kem": [
+      "BIKE-L1",
+      "BIKE-L3",
+      "BIKE-L5",
+      "HQC-1",
+      "HQC-3",
+      "HQC-5",
+      "Kyber512",
+      "Kyber768",
+      "Kyber1024",
+      "ML-KEM-512",
+      "ML-KEM-768",
+      "ML-KEM-1024",
+      "NTRU-HPS-2048-509",
+      "NTRU-HPS-2048-677",
+      "NTRU-HPS-4096-821",
+      "NTRU-HPS-4096-1229",
+      "NTRU-HRSS-701",
+      "NTRU-HRSS-1373",
+      "sntrup761",
+      "FrodoKEM-640-AES",
+      "FrodoKEM-640-SHAKE",
+      "FrodoKEM-976-AES",
+      "FrodoKEM-976-SHAKE",
+      "FrodoKEM-1344-AES",
+      "FrodoKEM-1344-SHAKE",
+      "eFrodoKEM-640-AES",
+      "eFrodoKEM-640-SHAKE",
+      "eFrodoKEM-976-AES",
+      "eFrodoKEM-976-SHAKE",
+      "eFrodoKEM-1344-AES",
+      "eFrodoKEM-1344-SHAKE"
+    ],
+    "signature": [
+      "ML-DSA-44",
+      "ML-DSA-65",
+      "ML-DSA-87",
+      "ML-DSA-44-extmu",
+      "ML-DSA-65-extmu",
+      "ML-DSA-87-extmu",
+      "Falcon-512",
+      "Falcon-1024",
+      "Falcon-padded-512",
+      "Falcon-padded-1024",
+      "MAYO-1",
+      "MAYO-2",
+      "MAYO-3",
+      "MAYO-5",
+      "cross-rsdp-128-balanced",
+      "cross-rsdp-128-fast",
+      "cross-rsdp-128-small",
+      "cross-rsdp-192-balanced",
+      "cross-rsdp-192-fast",
+      "cross-rsdp-192-small",
+      "cross-rsdp-256-balanced",
+      "cross-rsdp-256-fast",
+      "cross-rsdp-256-small",
+      "cross-rsdpg-128-balanced",
+      "cross-rsdpg-128-fast",
+      "cross-rsdpg-128-small",
+      "cross-rsdpg-192-balanced",
+      "cross-rsdpg-192-fast",
+      "cross-rsdpg-192-small",
+      "cross-rsdpg-256-balanced",
+      "cross-rsdpg-256-fast",
+      "cross-rsdpg-256-small",
+      "QRUOV-1q7L10-aes",
+      "QRUOV-1q7L10-shake",
+      "QRUOV-1q31L3-aes",
+      "QRUOV-1q31L3-shake",
+      "QRUOV-1q31L10-aes",
+      "QRUOV-1q31L10-shake",
+      "QRUOV-1q127L3-aes",
+      "QRUOV-1q127L3-shake",
+      "QRUOV-1q127L10-aes",
+      "QRUOV-1q127L10-shake",
+      "QRUOV-3q7L10-aes",
+      "QRUOV-3q7L10-shake",
+      "QRUOV-3q31L3-aes",
+      "QRUOV-3q31L3-shake",
+      "QRUOV-3q31L10-aes",
+      "QRUOV-3q31L10-shake",
+      "QRUOV-3q127L3-aes",
+      "QRUOV-3q127L3-shake",
+      "QRUOV-3q127L10-aes",
+      "QRUOV-3q127L10-shake",
+      "QRUOV-5q7L10-aes",
+      "QRUOV-5q7L10-shake",
+      "QRUOV-5q31L3-aes",
+      "QRUOV-5q31L3-shake",
+      "QRUOV-5q31L10-aes",
+      "QRUOV-5q31L10-shake",
+      "QRUOV-5q127L3-aes",
+      "QRUOV-5q127L3-shake",
+      "QRUOV-5q127L10-aes",
+      "QRUOV-5q127L10-shake",
+      "OV-Is",
+      "OV-Ip",
+      "OV-III",
+      "OV-V",
+      "OV-Is-pkc",
+      "OV-Ip-pkc",
+      "OV-III-pkc",
+      "OV-V-pkc",
+      "OV-Is-pkc-skc",
+      "OV-Ip-pkc-skc",
+      "OV-III-pkc-skc",
+      "OV-V-pkc-skc",
+      "SNOVA_I_K",
+      "SNOVA_I_K_AES",
+      "SNOVA_I_B",
+      "SNOVA_I_B_AES",
+      "SNOVA_I_S",
+      "SNOVA_I_S_AES",
+      "SNOVA_III_K",
+      "SNOVA_III_K_AES",
+      "SNOVA_III_B",
+      "SNOVA_III_B_AES",
+      "SNOVA_III_S",
+      "SNOVA_III_S_AES",
+      "SNOVA_V_K",
+      "SNOVA_V_K_AES",
+      "SNOVA_V_B",
+      "SNOVA_V_B_AES",
+      "SNOVA_V_S",
+      "SNOVA_V_S_AES",
+      "mqom3_cat1_gf16_fast_ct",
+      "mqom3_cat1_gf16_fast_ot",
+      "mqom3_cat1_gf16_short_ct",
+      "mqom3_cat1_gf16_short_ot",
+      "mqom3_cat1_gf2_shorter_ct",
+      "mqom3_cat1_gf2_shorter_ot",
+      "mqom3_cat3_gf16_fast_ct",
+      "mqom3_cat3_gf16_fast_ot",
+      "mqom3_cat3_gf16_short_ct",
+      "mqom3_cat3_gf16_short_ot",
+      "mqom3_cat3_gf2_shorter_ct",
+      "mqom3_cat3_gf2_shorter_ot",
+      "mqom3_cat5_gf16_fast_ct",
+      "mqom3_cat5_gf16_fast_ot",
+      "mqom3_cat5_gf16_short_ct",
+      "mqom3_cat5_gf16_short_ot",
+      "mqom3_cat5_gf2_shorter_ct",
+      "mqom3_cat5_gf2_shorter_ot",
+      "SDitH3-L1-gf2-short",
+      "SDitH3-L1-gf2-short-cipherpow",
+      "SDitH3-L1-gf2-fast",
+      "SDitH3-L1-gf2-fast-cipherpow",
+      "SDitH3-L3-gf2-short",
+      "SDitH3-L3-gf2-short-cipherpow",
+      "SDitH3-L3-gf2-fast",
+      "SDitH3-L3-gf2-fast-cipherpow",
+      "SDitH3-L5-gf2-short",
+      "SDitH3-L5-gf2-short-cipherpow",
+      "SDitH3-L5-gf2-fast",
+      "SDitH3-L5-gf2-fast-cipherpow",
+      "SQIsign-p324-3",
+      "SQIsign-p500-27",
+      "SQIsign-p664-17",
+      "FAEST-128S",
+      "FAEST-128F",
+      "FAEST-EM-128S",
+      "FAEST-EM-128F",
+      "FAEST-192S",
+      "FAEST-192F",
+      "FAEST-EM-192S",
+      "FAEST-EM-192F",
+      "FAEST-256S",
+      "FAEST-256F",
+      "FAEST-EM-256S",
+      "FAEST-EM-256F",
+      "SLH_DSA_PURE_SHA2_128S",
+      "SLH_DSA_PURE_SHA2_128F",
+      "SLH_DSA_PURE_SHA2_192S",
+      "SLH_DSA_PURE_SHA2_192F",
+      "SLH_DSA_PURE_SHA2_256S",
+      "SLH_DSA_PURE_SHA2_256F",
+      "SLH_DSA_PURE_SHAKE_128S",
+      "SLH_DSA_PURE_SHAKE_128F",
+      "SLH_DSA_PURE_SHAKE_192S",
+      "SLH_DSA_PURE_SHAKE_192F",
+      "SLH_DSA_PURE_SHAKE_256S",
+      "SLH_DSA_PURE_SHAKE_256F",
+      "SLH_DSA_SHA2_224_PREHASH_SHA2_128S",
+      "SLH_DSA_SHA2_224_PREHASH_SHA2_128F",
+      "SLH_DSA_SHA2_224_PREHASH_SHA2_192S",
+      "SLH_DSA_SHA2_224_PREHASH_SHA2_192F",
+      "SLH_DSA_SHA2_224_PREHASH_SHA2_256S",
+      "SLH_DSA_SHA2_224_PREHASH_SHA2_256F",
+      "SLH_DSA_SHA2_224_PREHASH_SHAKE_128S",
+      "SLH_DSA_SHA2_224_PREHASH_SHAKE_128F",
+      "SLH_DSA_SHA2_224_PREHASH_SHAKE_192S",
+      "SLH_DSA_SHA2_224_PREHASH_SHAKE_192F",
+      "SLH_DSA_SHA2_224_PREHASH_SHAKE_256S",
+      "SLH_DSA_SHA2_224_PREHASH_SHAKE_256F",
+      "SLH_DSA_SHA2_256_PREHASH_SHA2_128S",
+      "SLH_DSA_SHA2_256_PREHASH_SHA2_128F",
+      "SLH_DSA_SHA2_256_PREHASH_SHA2_192S",
+      "SLH_DSA_SHA2_256_PREHASH_SHA2_192F",
+      "SLH_DSA_SHA2_256_PREHASH_SHA2_256S",
+      "SLH_DSA_SHA2_256_PREHASH_SHA2_256F",
+      "SLH_DSA_SHA2_256_PREHASH_SHAKE_128S",
+      "SLH_DSA_SHA2_256_PREHASH_SHAKE_128F",
+      "SLH_DSA_SHA2_256_PREHASH_SHAKE_192S",
+      "SLH_DSA_SHA2_256_PREHASH_SHAKE_192F",
+      "SLH_DSA_SHA2_256_PREHASH_SHAKE_256S",
+      "SLH_DSA_SHA2_256_PREHASH_SHAKE_256F",
+      "SLH_DSA_SHA2_384_PREHASH_SHA2_128S",
+      "SLH_DSA_SHA2_384_PREHASH_SHA2_128F",
+      "SLH_DSA_SHA2_384_PREHASH_SHA2_192S",
+      "SLH_DSA_SHA2_384_PREHASH_SHA2_192F",
+      "SLH_DSA_SHA2_384_PREHASH_SHA2_256S",
+      "SLH_DSA_SHA2_384_PREHASH_SHA2_256F",
+      "SLH_DSA_SHA2_384_PREHASH_SHAKE_128S",
+      "SLH_DSA_SHA2_384_PREHASH_SHAKE_128F",
+      "SLH_DSA_SHA2_384_PREHASH_SHAKE_192S",
+      "SLH_DSA_SHA2_384_PREHASH_SHAKE_192F",
+      "SLH_DSA_SHA2_384_PREHASH_SHAKE_256S",
+      "SLH_DSA_SHA2_384_PREHASH_SHAKE_256F",
+      "SLH_DSA_SHA2_512_PREHASH_SHA2_128S",
+      "SLH_DSA_SHA2_512_PREHASH_SHA2_128F",
+      "SLH_DSA_SHA2_512_PREHASH_SHA2_192S",
+      "SLH_DSA_SHA2_512_PREHASH_SHA2_192F",
+      "SLH_DSA_SHA2_512_PREHASH_SHA2_256S",
+      "SLH_DSA_SHA2_512_PREHASH_SHA2_256F",
+      "SLH_DSA_SHA2_512_PREHASH_SHAKE_128S",
+      "SLH_DSA_SHA2_512_PREHASH_SHAKE_128F",
+      "SLH_DSA_SHA2_512_PREHASH_SHAKE_192S",
+      "SLH_DSA_SHA2_512_PREHASH_SHAKE_192F",
+      "SLH_DSA_SHA2_512_PREHASH_SHAKE_256S",
+      "SLH_DSA_SHA2_512_PREHASH_SHAKE_256F",
+      "SLH_DSA_SHA2_512_224_PREHASH_SHA2_128S",
+      "SLH_DSA_SHA2_512_224_PREHASH_SHA2_128F",
+      "SLH_DSA_SHA2_512_224_PREHASH_SHA2_192S",
+      "SLH_DSA_SHA2_512_224_PREHASH_SHA2_192F",
+      "SLH_DSA_SHA2_512_224_PREHASH_SHA2_256S",
+      "SLH_DSA_SHA2_512_224_PREHASH_SHA2_256F",
+      "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128S",
+      "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128F",
+      "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192S",
+      "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192F",
+      "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256S",
+      "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256F",
+      "SLH_DSA_SHA2_512_256_PREHASH_SHA2_128S",
+      "SLH_DSA_SHA2_512_256_PREHASH_SHA2_128F",
+      "SLH_DSA_SHA2_512_256_PREHASH_SHA2_192S",
+      "SLH_DSA_SHA2_512_256_PREHASH_SHA2_192F",
+      "SLH_DSA_SHA2_512_256_PREHASH_SHA2_256S",
+      "SLH_DSA_SHA2_512_256_PREHASH_SHA2_256F",
+      "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128S",
+      "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128F",
+      "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192S",
+      "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192F",
+      "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256S",
+      "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256F",
+      "SLH_DSA_SHA3_224_PREHASH_SHA2_128S",
+      "SLH_DSA_SHA3_224_PREHASH_SHA2_128F",
+      "SLH_DSA_SHA3_224_PREHASH_SHA2_192S",
+      "SLH_DSA_SHA3_224_PREHASH_SHA2_192F",
+      "SLH_DSA_SHA3_224_PREHASH_SHA2_256S",
+      "SLH_DSA_SHA3_224_PREHASH_SHA2_256F",
+      "SLH_DSA_SHA3_224_PREHASH_SHAKE_128S",
+      "SLH_DSA_SHA3_224_PREHASH_SHAKE_128F",
+      "SLH_DSA_SHA3_224_PREHASH_SHAKE_192S",
+      "SLH_DSA_SHA3_224_PREHASH_SHAKE_192F",
+      "SLH_DSA_SHA3_224_PREHASH_SHAKE_256S",
+      "SLH_DSA_SHA3_224_PREHASH_SHAKE_256F",
+      "SLH_DSA_SHA3_256_PREHASH_SHA2_128S",
+      "SLH_DSA_SHA3_256_PREHASH_SHA2_128F",
+      "SLH_DSA_SHA3_256_PREHASH_SHA2_192S",
+      "SLH_DSA_SHA3_256_PREHASH_SHA2_192F",
+      "SLH_DSA_SHA3_256_PREHASH_SHA2_256S",
+      "SLH_DSA_SHA3_256_PREHASH_SHA2_256F",
+      "SLH_DSA_SHA3_256_PREHASH_SHAKE_128S",
+      "SLH_DSA_SHA3_256_PREHASH_SHAKE_128F",
+      "SLH_DSA_SHA3_256_PREHASH_SHAKE_192S",
+      "SLH_DSA_SHA3_256_PREHASH_SHAKE_192F",
+      "SLH_DSA_SHA3_256_PREHASH_SHAKE_256S",
+      "SLH_DSA_SHA3_256_PREHASH_SHAKE_256F",
+      "SLH_DSA_SHA3_384_PREHASH_SHA2_128S",
+      "SLH_DSA_SHA3_384_PREHASH_SHA2_128F",
+      "SLH_DSA_SHA3_384_PREHASH_SHA2_192S",
+      "SLH_DSA_SHA3_384_PREHASH_SHA2_192F",
+      "SLH_DSA_SHA3_384_PREHASH_SHA2_256S",
+      "SLH_DSA_SHA3_384_PREHASH_SHA2_256F",
+      "SLH_DSA_SHA3_384_PREHASH_SHAKE_128S",
+      "SLH_DSA_SHA3_384_PREHASH_SHAKE_128F",
+      "SLH_DSA_SHA3_384_PREHASH_SHAKE_192S",
+      "SLH_DSA_SHA3_384_PREHASH_SHAKE_192F",
+      "SLH_DSA_SHA3_384_PREHASH_SHAKE_256S",
+      "SLH_DSA_SHA3_384_PREHASH_SHAKE_256F",
+      "SLH_DSA_SHA3_512_PREHASH_SHA2_128S",
+      "SLH_DSA_SHA3_512_PREHASH_SHA2_128F",
+      "SLH_DSA_SHA3_512_PREHASH_SHA2_192S",
+      "SLH_DSA_SHA3_512_PREHASH_SHA2_192F",
+      "SLH_DSA_SHA3_512_PREHASH_SHA2_256S",
+      "SLH_DSA_SHA3_512_PREHASH_SHA2_256F",
+      "SLH_DSA_SHA3_512_PREHASH_SHAKE_128S",
+      "SLH_DSA_SHA3_512_PREHASH_SHAKE_128F",
+      "SLH_DSA_SHA3_512_PREHASH_SHAKE_192S",
+      "SLH_DSA_SHA3_512_PREHASH_SHAKE_192F",
+      "SLH_DSA_SHA3_512_PREHASH_SHAKE_256S",
+      "SLH_DSA_SHA3_512_PREHASH_SHAKE_256F",
+      "SLH_DSA_SHAKE_128_PREHASH_SHA2_128S",
+      "SLH_DSA_SHAKE_128_PREHASH_SHA2_128F",
+      "SLH_DSA_SHAKE_128_PREHASH_SHA2_192S",
+      "SLH_DSA_SHAKE_128_PREHASH_SHA2_192F",
+      "SLH_DSA_SHAKE_128_PREHASH_SHA2_256S",
+      "SLH_DSA_SHAKE_128_PREHASH_SHA2_256F",
+      "SLH_DSA_SHAKE_128_PREHASH_SHAKE_128S",
+      "SLH_DSA_SHAKE_128_PREHASH_SHAKE_128F",
+      "SLH_DSA_SHAKE_128_PREHASH_SHAKE_192S",
+      "SLH_DSA_SHAKE_128_PREHASH_SHAKE_192F",
+      "SLH_DSA_SHAKE_128_PREHASH_SHAKE_256S",
+      "SLH_DSA_SHAKE_128_PREHASH_SHAKE_256F",
+      "SLH_DSA_SHAKE_256_PREHASH_SHA2_128S",
+      "SLH_DSA_SHAKE_256_PREHASH_SHA2_128F",
+      "SLH_DSA_SHAKE_256_PREHASH_SHA2_192S",
+      "SLH_DSA_SHAKE_256_PREHASH_SHA2_192F",
+      "SLH_DSA_SHAKE_256_PREHASH_SHA2_256S",
+      "SLH_DSA_SHAKE_256_PREHASH_SHA2_256F",
+      "SLH_DSA_SHAKE_256_PREHASH_SHAKE_128S",
+      "SLH_DSA_SHAKE_256_PREHASH_SHAKE_128F",
+      "SLH_DSA_SHAKE_256_PREHASH_SHAKE_192S",
+      "SLH_DSA_SHAKE_256_PREHASH_SHAKE_192F",
+      "SLH_DSA_SHAKE_256_PREHASH_SHAKE_256S",
+      "SLH_DSA_SHAKE_256_PREHASH_SHAKE_256F"
+    ]
+  },
+  "library_sha256": "eca08e0d3475a6eb9fd3ad5cd50c18f03a4dba45bb07d5ff59924385b7dafe56",
+  "operation": "probe-oqs",
+  "platform": {
+    "architecture": "x86_64",
+    "os": "Linux"
+  },
+  "provider": "liboqs",
+  "provider_version": "0.17.0",
+  "results": [
+    {
+      "algorithm_revision": "SUPERCOP-20221025",
+      "kind": "kem",
+      "profile": "Classic-McEliece-348864",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "SUPERCOP-20221025",
+      "kind": "kem",
+      "profile": "Classic-McEliece-348864f",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "SUPERCOP-20221025",
+      "kind": "kem",
+      "profile": "Classic-McEliece-460896",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "SUPERCOP-20221025",
+      "kind": "kem",
+      "profile": "Classic-McEliece-460896f",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "SUPERCOP-20221025",
+      "kind": "kem",
+      "profile": "Classic-McEliece-6688128",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "SUPERCOP-20221025",
+      "kind": "kem",
+      "profile": "Classic-McEliece-6688128f",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "SUPERCOP-20221025",
+      "kind": "kem",
+      "profile": "Classic-McEliece-6960119",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "SUPERCOP-20221025",
+      "kind": "kem",
+      "profile": "Classic-McEliece-6960119f",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "SUPERCOP-20221025",
+      "kind": "kem",
+      "profile": "Classic-McEliece-8192128",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "SUPERCOP-20221025",
+      "kind": "kem",
+      "profile": "Classic-McEliece-8192128f",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHA2_10_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHA2_10_256.rsp",
+      "vector_file_sha256": "7acc06cc456a087456f937d07c7acae2ffeee517cf71b1693adc916f638df388",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHA2_16_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHA2_16_256.rsp",
+      "vector_file_sha256": "b20ee19984d6a47529c8e2c127e43e619090a7dff0f2dfdc750d96b6d2453275",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHA2_20_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHA2_20_256.rsp",
+      "vector_file_sha256": "0632c1e3049918a208676d9d39a97b81f3296665205ad342ed0f0042c7ad848c",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHAKE_10_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHAKE_10_256.rsp",
+      "vector_file_sha256": "f5175c88db4f0ffca54998e0e46cc15d02b5f193063cc349926e493fbe8c39f4",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHAKE_16_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHAKE_16_256.rsp",
+      "vector_file_sha256": "519f61b7c839cf29b4a67b8fa9bfa64a37b360cb98232363a7768a5004ac8a37",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHAKE_20_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHAKE_20_256.rsp",
+      "vector_file_sha256": "0b1e25ce1c89709624a3a668a4ac75ae053f1306b5f461b9424ca3ae6a153057",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHA2_10_512",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHA2_10_512.rsp",
+      "vector_file_sha256": "854cb9aede50a359703934010d08db846a3a8c4b9b984471cba74ef07d620bc5",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHA2_16_512",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHA2_16_512.rsp",
+      "vector_file_sha256": "772613c5d30da675b87a4f3f932ac71c7dc3ebf8803a9bc12936e6683c3f60d1",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHA2_20_512",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHA2_20_512.rsp",
+      "vector_file_sha256": "7ae409257aaf6756ac9a804aec3df8ab98916e026f6ffa2a78da3bbc97dd48b7",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHAKE_10_512",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHAKE_10_512.rsp",
+      "vector_file_sha256": "8142c58d407dab3f39f1142e253fff535c572d5adcb4fd21b51a62eef33453d8",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHAKE_16_512",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHAKE_16_512.rsp",
+      "vector_file_sha256": "29150754aad6d8150e86f58224f72521d76d5bfba43d5f54791c1d5def27a205",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHAKE_20_512",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHAKE_20_512.rsp",
+      "vector_file_sha256": "fbe74ab00eb150f63b9da9ddd325b667e55a65bb994434ccf2c7b670e7e22406",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHA2_10_192",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHA2_10_192.rsp",
+      "vector_file_sha256": "6efee401869dafee754165a22a6f2f3b467fbaaa4f054bad5b70c7f4c5857133",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHA2_16_192",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHA2_16_192.rsp",
+      "vector_file_sha256": "33225885b04da07a95ea63f993d05ee50223d3484f537f324b290d8a317d7bd7",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHA2_20_192",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHA2_20_192.rsp",
+      "vector_file_sha256": "cf30df53ca187aabe92d5915e4fd26a118cca1f20af1002f96b63614d04e973b",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHAKE256_10_192",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHAKE256_10_192.rsp",
+      "vector_file_sha256": "b62a1dbc2f8920df2f5a164ed175829ed95d5b3301269b0ab2452cd46b4261d6",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHAKE256_16_192",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHAKE256_16_192.rsp",
+      "vector_file_sha256": "935570c4bc7c61e4cdc0517182766dcee53ceec71f91b8dd969568a7f8b76db1",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHAKE256_20_192",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHAKE256_20_192.rsp",
+      "vector_file_sha256": "18067167a1eeee294bf1f0e3087e468b512f7c0c4cfad9c449dc425aab45336b",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHAKE256_10_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHAKE256_10_256.rsp",
+      "vector_file_sha256": "7cbb582c6723cb86a9c775151865a67f3f9fa30140beab8f115cd4a7dc15eb2d",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHAKE256_16_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHAKE256_16_256.rsp",
+      "vector_file_sha256": "ccc819bc17f78cdb4f2733b97350b7ef351e07d1456564a4185247db1a682fe3",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSS-SHAKE256_20_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSS-SHAKE256_20_256.rsp",
+      "vector_file_sha256": "01ace5400a407030b0cb43ed0982c5f378a1d0c4108fdca2b70bc4ba78067c7f",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHA2_20/2_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHA2_20-2_256.rsp",
+      "vector_file_sha256": "9f117294999c886ac6b69d6f32c3fc152599343add210f4464aee5d1ca0ec34d",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHA2_20/4_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHA2_20-4_256.rsp",
+      "vector_file_sha256": "0c990e8ff8189140e8539b11ae3f85040544fc7d549f8db17d83392569647de9",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHA2_40/2_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHA2_40-2_256.rsp",
+      "vector_file_sha256": "91605c4b67afb4e17d57ed076e10d3c4287264deea4a46092e374199c041d489",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHA2_40/4_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHA2_40-4_256.rsp",
+      "vector_file_sha256": "78e16d2935701cda17ecf493f5ed292827c20f0bf34c1c63c25c94f028ee62c9",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHA2_40/8_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHA2_40-8_256.rsp",
+      "vector_file_sha256": "f0feef94797276e832634a3b55020a8791dbe14d400e3c076d4f8ecd53892dac",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHA2_60/3_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHA2_60-3_256.rsp",
+      "vector_file_sha256": "62ee9b8b9a46ed95a2e4fb3d18552fe2e87f91e530b0fb82c5edb1242c0e0258",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHA2_60/6_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHA2_60-6_256.rsp",
+      "vector_file_sha256": "5ab099ea120729e8b4fbbd074bc7b60396c009a69725eeefefa9d89274b2ba83",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHA2_60/12_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHA2_60-12_256.rsp",
+      "vector_file_sha256": "7bdbc5498d33dffcb32675df8578d8ef590f0f06cbac6685342a131cc34bc720",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHAKE_20/2_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHAKE_20-2_256.rsp",
+      "vector_file_sha256": "75d79d1a8a0cc714a97acc956f12040808c9382b37e3fb2d389e5ad29a1f3b53",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHAKE_20/4_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHAKE_20-4_256.rsp",
+      "vector_file_sha256": "391f4d0b64d1a24f53fcc642bd679f4b6f9230abd1c4641f30e6c7d7dee451f9",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHAKE_40/2_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHAKE_40-2_256.rsp",
+      "vector_file_sha256": "f2601cb4acc1422852ff3dd933ed84f3ce4dcb0218db6f43793bb146e6b75a10",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHAKE_40/4_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHAKE_40-4_256.rsp",
+      "vector_file_sha256": "eb578e8b7d7dad45e99a177abe482fbd087c9281767b1a3bdd660c2d5e04712d",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHAKE_40/8_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHAKE_40-8_256.rsp",
+      "vector_file_sha256": "1597d62ea8aebbebaf364141d1443a804fe3f6d0705165a55794096a4a3b1c71",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHAKE_60/3_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHAKE_60-3_256.rsp",
+      "vector_file_sha256": "7ca90f7c64b21d844975ef39c48405dc61922f6fd0be8cbb88b2a18a54bc754d",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHAKE_60/6_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHAKE_60-6_256.rsp",
+      "vector_file_sha256": "c11ca5be510f88c9c8188cb98da65e7d4b2be1cd7efc5a9769348c4fa2b33b24",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "XMSSMT-SHAKE_60/12_256",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "xmss/XMSSMT-SHAKE_60-12_256.rsp",
+      "vector_file_sha256": "79b6690809f1317fbc2466590e4fccc8a7f706b05abcb277ad1018565096ad88",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H5_W1",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H5_W1.rsp",
+      "vector_file_sha256": "9edf2d68f62c72d932512e9b943a2d75317f1cffd90dd240c122d15b2535cd37",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H5_W2",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H5_W2.rsp",
+      "vector_file_sha256": "a4877dbf9f06a08469afaee13cf25ef98e20064d2be0009888c68698995aca7d",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H5_W4",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H5_W4.rsp",
+      "vector_file_sha256": "e13ceda1f66c90cad1a15087f26bb025378f7fbb69ecfc138ac365a9bf3fb6a5",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H5_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H5_W8.rsp",
+      "vector_file_sha256": "175f2b5b8a6e8a5faa82bdeb2779a88cc977ad7cca46d815b0d02c6dd672396d",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H10_W1",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H10_W1.rsp",
+      "vector_file_sha256": "fe7d769b96e08ca580109af6207e8cb158dfb163f45db70e67b0a9742e183461",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H10_W2",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H10_W2.rsp",
+      "vector_file_sha256": "a1a2709362ac8aeb956d0d88cd4a42ce2fc8df9a69979270299b9471f61c3dbd",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H10_W4",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H10_W4.rsp",
+      "vector_file_sha256": "707e4ff1adb835f6e79453caca0c787c156a2ee270b1657a42ebbe6eb7424494",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H10_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H10_W8.rsp",
+      "vector_file_sha256": "799e7bdf00fc0839519e6847b7df40763b89949e1d1b99bd5b9f669387bf0fbc",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H15_W1",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H15_W1.rsp",
+      "vector_file_sha256": "af9d334c2d306bb1f5409f45c4669799c952593cb23e1ecd5acce37900bf598b",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H15_W2",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H15_W2.rsp",
+      "vector_file_sha256": "0c6455312cd68eb9023ed4e74474c000210d67d042038a62dbe322a3f4c43c2b",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H15_W4",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H15_W4.rsp",
+      "vector_file_sha256": "9e2a4d4b52212ecfbb0a1df877aaef0406e373bcec54597df81bd1d300c2eaba",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H15_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H15_W8.rsp",
+      "vector_file_sha256": "ea0f3dcdcf73a2b990b86707c480fc698f9325537672928064c9b40348ce1cca",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H20_W1",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H20_W1.rsp",
+      "vector_file_sha256": "5670ee0668ccb704e15c9f6e42f4a017f4b8cf8aa34c311ca905b1b538a2352f",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H20_W2",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H20_W2.rsp",
+      "vector_file_sha256": "53e844066e5dda43713261704c6d07b785373dccc37293b2cbe2ba1b7b961382",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H20_W4",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H20_W4.rsp",
+      "vector_file_sha256": "55a9c196d69acdff73b2e95f9d0bb97b9edd260bd93f53b5ce4f50c26d6575a4",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H20_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H20_W8.rsp",
+      "vector_file_sha256": "2b95ce8e6c44c7ec1bc4753238047354b363d965cc4f0132ac0479586e672a3a",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H25_W1",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H25_W1.rsp",
+      "vector_file_sha256": "7d1da16471c271a1cfd8fd99660955bfb02353ba909888b37345ad5c0d60e244",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H25_W2",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H25_W2.rsp",
+      "vector_file_sha256": "0cbe90f067ff255bfef13cd342f2d557cae1537a10bc4bfe41457bd54eacd32c",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H25_W4",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H25_W4.rsp",
+      "vector_file_sha256": "abba1506b9ec71dad1422776899750ef4ad9428c81ac9d1d5f997751b1ea04e8",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H25_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H25_W8.rsp",
+      "vector_file_sha256": "749e74f923bef6cd9c6825a9f4396759428a913f33c174e5a7a1bba7a53b0ffc",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message",
+        "reject_changed_parent_signature"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H5_W8_H5_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H5_W8_H5_W8.rsp",
+      "vector_file_sha256": "a20ce5f27d9962865463223a138a7507f30690ec7268e802eb6ba2f04c6bd99e",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message",
+        "reject_changed_parent_signature"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H10_W4_H5_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H10_W4_H5_W8.rsp",
+      "vector_file_sha256": "f51cd27e5a35f63586796a39f00d6729f5148fb6d454e61737fbdeebbde3aed8",
+      "vector_source_index": 1
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message",
+        "reject_changed_parent_signature"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H10_W8_H5_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H10_W8_H5_W8.rsp",
+      "vector_file_sha256": "c24b5ccf22c4b882fa66841522b84e5bc246ed5fddc5f2cf9ace645bb3832068",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message",
+        "reject_changed_parent_signature"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H10_W2_H10_W2",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H10_W2_H10_W2.rsp",
+      "vector_file_sha256": "445e6d927b1a259a96e4085e9e2d9a59eebcf106acce61fda7c391fd4da03342",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message",
+        "reject_changed_parent_signature"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H10_W4_H10_W4",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H10_W4_H10_W4.rsp",
+      "vector_file_sha256": "421724135408094d9882cb3b67e7b3affc96ddafeb0f989b8c56c987467d0abf",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message",
+        "reject_changed_parent_signature"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H10_W8_H10_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H10_W8_H10_W8.rsp",
+      "vector_file_sha256": "17f6825c391f205ca981e8314e1461c0d830a70de1456690c89f17e19565fe29",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message",
+        "reject_changed_parent_signature"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H15_W8_H5_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H15_W8_H5_W8.rsp",
+      "vector_file_sha256": "e61d4a62737f32d742a18e1c30a0e4167f231340a0ba1f8d6108841904427c92",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message",
+        "reject_changed_parent_signature"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H15_W8_H10_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H15_W8_H10_W8.rsp",
+      "vector_file_sha256": "e539b6c9fffaf379fc719c57ad4330356ff0f18f8ffd6591deccfe1ff2f19f59",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message",
+        "reject_changed_parent_signature"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H15_W8_H15_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H15_W8_H15_W8.rsp",
+      "vector_file_sha256": "5e93a2914181f50e74a794989b48dacdad73af4809ad489ee2142b6d99448deb",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message",
+        "reject_changed_parent_signature"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H20_W8_H5_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H20_W8_H5_W8.rsp",
+      "vector_file_sha256": "4ab466cec266f91938699a9d9510a098f457d8edb6ee878b44c8088a9ebe9eb2",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message",
+        "reject_changed_parent_signature"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H20_W8_H10_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H20_W8_H10_W8.rsp",
+      "vector_file_sha256": "9999989cf8411f78f44566f1b560856530f1dec5c029088fc1d7f313ff0949d8",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message",
+        "reject_changed_parent_signature"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H20_W8_H15_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H20_W8_H15_W8.rsp",
+      "vector_file_sha256": "95657083ce5c66433dedd688611be1b128e137db232fd1e71455a869dded6658",
+      "vector_source_index": 0
+    },
+    {
+      "algorithm_revision": "https://datatracker.ietf.org/doc/html/rfc8554",
+      "checks": [
+        "verify_vector",
+        "reject_changed_message",
+        "reject_changed_parent_signature"
+      ],
+      "kind": "stateful_signature",
+      "profile": "LMS_SHA256_H20_W8_H20_W8",
+      "scope": "public_vector_verification",
+      "stage": "complete",
+      "status": "pass",
+      "vector_file": "lms/LMS_SHA256_H20_W8_H20_W8.rsp",
+      "vector_file_sha256": "c5e6bccd334fafa44fd06151697dd3e3188fc6aeca80471f894dae422150787a",
+      "vector_source_index": 0
+    }
+  ],
+  "schema_version": 1,
+  "scope": "provider_roundtrips_and_public_verification",
+  "stateful_signatures": {
+    "disabled": [],
+    "enabled": [
+      "XMSS-SHA2_10_256",
+      "XMSS-SHA2_16_256",
+      "XMSS-SHA2_20_256",
+      "XMSS-SHAKE_10_256",
+      "XMSS-SHAKE_16_256",
+      "XMSS-SHAKE_20_256",
+      "XMSS-SHA2_10_512",
+      "XMSS-SHA2_16_512",
+      "XMSS-SHA2_20_512",
+      "XMSS-SHAKE_10_512",
+      "XMSS-SHAKE_16_512",
+      "XMSS-SHAKE_20_512",
+      "XMSS-SHA2_10_192",
+      "XMSS-SHA2_16_192",
+      "XMSS-SHA2_20_192",
+      "XMSS-SHAKE256_10_192",
+      "XMSS-SHAKE256_16_192",
+      "XMSS-SHAKE256_20_192",
+      "XMSS-SHAKE256_10_256",
+      "XMSS-SHAKE256_16_256",
+      "XMSS-SHAKE256_20_256",
+      "XMSSMT-SHA2_20/2_256",
+      "XMSSMT-SHA2_20/4_256",
+      "XMSSMT-SHA2_40/2_256",
+      "XMSSMT-SHA2_40/4_256",
+      "XMSSMT-SHA2_40/8_256",
+      "XMSSMT-SHA2_60/3_256",
+      "XMSSMT-SHA2_60/6_256",
+      "XMSSMT-SHA2_60/12_256",
+      "XMSSMT-SHAKE_20/2_256",
+      "XMSSMT-SHAKE_20/4_256",
+      "XMSSMT-SHAKE_40/2_256",
+      "XMSSMT-SHAKE_40/4_256",
+      "XMSSMT-SHAKE_40/8_256",
+      "XMSSMT-SHAKE_60/3_256",
+      "XMSSMT-SHAKE_60/6_256",
+      "XMSSMT-SHAKE_60/12_256",
+      "LMS_SHA256_H5_W1",
+      "LMS_SHA256_H5_W2",
+      "LMS_SHA256_H5_W4",
+      "LMS_SHA256_H5_W8",
+      "LMS_SHA256_H10_W1",
+      "LMS_SHA256_H10_W2",
+      "LMS_SHA256_H10_W4",
+      "LMS_SHA256_H10_W8",
+      "LMS_SHA256_H15_W1",
+      "LMS_SHA256_H15_W2",
+      "LMS_SHA256_H15_W4",
+      "LMS_SHA256_H15_W8",
+      "LMS_SHA256_H20_W1",
+      "LMS_SHA256_H20_W2",
+      "LMS_SHA256_H20_W4",
+      "LMS_SHA256_H20_W8",
+      "LMS_SHA256_H25_W1",
+      "LMS_SHA256_H25_W2",
+      "LMS_SHA256_H25_W4",
+      "LMS_SHA256_H25_W8",
+      "LMS_SHA256_H5_W8_H5_W8",
+      "LMS_SHA256_H10_W4_H5_W8",
+      "LMS_SHA256_H10_W8_H5_W8",
+      "LMS_SHA256_H10_W2_H10_W2",
+      "LMS_SHA256_H10_W4_H10_W4",
+      "LMS_SHA256_H10_W8_H10_W8",
+      "LMS_SHA256_H15_W8_H5_W8",
+      "LMS_SHA256_H15_W8_H10_W8",
+      "LMS_SHA256_H15_W8_H15_W8",
+      "LMS_SHA256_H20_W8_H5_W8",
+      "LMS_SHA256_H20_W8_H10_W8",
+      "LMS_SHA256_H20_W8_H15_W8",
+      "LMS_SHA256_H20_W8_H20_W8"
+    ],
+    "reason": "Runs verification only using the supplied liboqs-format vectors",
+    "signing": "unexercised",
+    "status": "public_vectors_requested"
+  },
+  "status": "pass",
+  "pqtandem_version": "0.2.0",
+  "started_at": "2026-12-12T01:03:27Z"
+}

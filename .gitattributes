@@ -1,0 +1,8 @@
+# Text files use LF in every checkout and archive, so the files that go into a
+# release are the same on Windows and on Linux.
+* text=auto eol=lf
+# Receipts identify the exact bytes of the public fixture on every platform.
+/examples/public-case/case.json -text
+/tests/fixtures/legacy-public-case.json -text
+# liboqs verification receipts identify the exact public-vector bytes.
+examples/oqs-vectors/**/*.rsp -text

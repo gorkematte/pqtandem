@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "operation": "probe-jdk-openssl",
+  "left_version": "25.0.4+7-LTS",
+  "right_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "left_executable_sha256": "6927a29ecce72639d355f1acc0e5588a54f920185bb2a5c944af81578cf46b63",
+  "right_executable_sha256": "4156de60584f8735a344396b038266ce079460c13235e7a6e9de11b937f6c685",
+  "left_providers": [
+    "SUN",
+    "SunJCE"
+  ],
+  "right_providers": [
+    "default"
+  ],
+  "same_executable": false,
+  "summary": {
+    "pass": 12,
+    "incompatible": 0,
+    "unsupported": 0,
+    "error": 0
+  },
+  "rows": [
+    {
+      "algorithm": "ML-KEM-512",
+      "from": "jdk",
+      "to": "openssl",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-KEM-512",
+      "from": "openssl",
+      "to": "jdk",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "from": "jdk",
+      "to": "openssl",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "from": "openssl",
+      "to": "jdk",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-KEM-1024",
+      "from": "jdk",
+      "to": "openssl",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-KEM-1024",
+      "from": "openssl",
+      "to": "jdk",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-DSA-44",
+      "from": "jdk",
+      "to": "openssl",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-DSA-44",
+      "from": "openssl",
+      "to": "jdk",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "from": "jdk",
+      "to": "openssl",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "from": "openssl",
+      "to": "jdk",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-DSA-87",
+      "from": "jdk",
+      "to": "openssl",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    },
+    {
+      "algorithm": "ML-DSA-87",
+      "from": "openssl",
+      "to": "jdk",
+      "status": "pass",
+      "stage": "complete",
+      "detail": null
+    }
+  ],
+  "jdk_providers": {
+    "ML-DSA-44": "SUN",
+    "ML-DSA-65": "SUN",
+    "ML-DSA-87": "SUN",
+    "ML-KEM-1024": "SunJCE",
+    "ML-KEM-512": "SunJCE",
+    "ML-KEM-768": "SunJCE"
+  },
+  "pqtandem_version": "0.2.0",
+  "started_at": "2026-12-12T01:03:01Z"
+}

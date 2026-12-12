@@ -1,0 +1,23 @@
+{
+  "fips203": "https://csrc.nist.gov/pubs/fips/203/final",
+  "fips204": "https://csrc.nist.gov/pubs/fips/204/final",
+  "fips205": "https://csrc.nist.gov/pubs/fips/205/final",
+  "sp800230ipd": "https://csrc.nist.gov/pubs/sp/800/230/ipd",
+  "sp800208": "https://csrc.nist.gov/pubs/sp/800/208/final",
+  "rfc8554": "https://www.rfc-editor.org/rfc/rfc8554",
+  "rfc8391": "https://www.rfc-editor.org/rfc/rfc8391",
+  "original_round1": "https://csrc.nist.gov/Projects/post-quantum-cryptography/post-quantum-cryptography-standardization/round-1-submissions",
+  "additional_round1": "https://csrc.nist.gov/projects/pqc-dig-sig/round-1-additional-signatures",
+  "additional_round2": "https://csrc.nist.gov/projects/pqc-dig-sig/round-2-additional-signatures",
+  "additional_round3": "https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures",
+  "original_selections": "https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization",
+  "ir8240": "https://csrc.nist.gov/pubs/ir/8240/final",
+  "ir8309": "https://csrc.nist.gov/pubs/ir/8309/final",
+  "ir8545": "https://csrc.nist.gov/pubs/ir/8545/final",
+  "ir8528": "https://csrc.nist.gov/pubs/ir/8528/final",
+  "ir8610": "https://csrc.nist.gov/pubs/ir/8610/final",
+  "iso18033_2_amd2": "https://www.iso.org/standard/86890.html",
+  "frodokem": "https://frodokem.org/",
+  "classic_mceliece_iso": "https://classic.mceliece.org/iso.html",
+  "kpqc_selected": "https://www.kpqc.or.kr/contents/03_exhibit/sub_03.html"
+}

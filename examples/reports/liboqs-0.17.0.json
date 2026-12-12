@@ -1,0 +1,2690 @@
+{
+  "checks": {
+    "kem": [
+      "keygen",
+      "encapsulate",
+      "decapsulate",
+      "compare_shared_secrets"
+    ],
+    "signature": [
+      "keygen",
+      "sign",
+      "verify",
+      "reject_changed_message"
+    ]
+  },
+  "counts": {
+    "error": 0,
+    "fail": 0,
+    "not_tested": 0,
+    "pass": 324
+  },
+  "disabled": {
+    "kem": [
+      "Classic-McEliece-348864",
+      "Classic-McEliece-348864f",
+      "Classic-McEliece-460896",
+      "Classic-McEliece-460896f",
+      "Classic-McEliece-6688128",
+      "Classic-McEliece-6688128f",
+      "Classic-McEliece-6960119",
+      "Classic-McEliece-6960119f",
+      "Classic-McEliece-8192128",
+      "Classic-McEliece-8192128f"
+    ],
+    "signature": []
+  },
+  "library_sha256": "248eb8cff40efac936a0e5052c942eb2350367ddd7230376b67362626af0e579",
+  "operation": "probe-oqs",
+  "platform": {
+    "architecture": "x86_64",
+    "os": "Linux"
+  },
+  "provider": "liboqs",
+  "provider_version": "0.17.0",
+  "results": [
+    {
+      "algorithm_revision": "Additional - 01/27/2023",
+      "kind": "kem",
+      "profile": "BIKE-L1",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Additional - 01/27/2023",
+      "kind": "kem",
+      "profile": "BIKE-L3",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Additional - 01/07/2023",
+      "kind": "kem",
+      "profile": "BIKE-L5",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "v5.1.0",
+      "kind": "kem",
+      "profile": "HQC-1",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "v5.1.0",
+      "kind": "kem",
+      "profile": "HQC-3",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "v5.1.0",
+      "kind": "kem",
+      "profile": "HQC-5",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/pq-crystals/kyber/commit/74cad307858b61e434490c75f812cb9b9ef7279b",
+      "kind": "kem",
+      "profile": "Kyber512",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/pq-crystals/kyber/commit/28413dfbf523fdde181246451c2bd77199c0f7ff",
+      "kind": "kem",
+      "profile": "Kyber768",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/pq-crystals/kyber/commit/28413dfbf523fdde181246451c2bd77199c0f7ff",
+      "kind": "kem",
+      "profile": "Kyber1024",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS203",
+      "kind": "kem",
+      "profile": "ML-KEM-512",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS203",
+      "kind": "kem",
+      "profile": "ML-KEM-768",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS203",
+      "kind": "kem",
+      "profile": "ML-KEM-1024",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/jschanck/ntru/tree/6d96ed37 reference implementation",
+      "kind": "kem",
+      "profile": "NTRU-HPS-2048-509",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/jschanck/ntru/tree/6d96ed37 reference implementation",
+      "kind": "kem",
+      "profile": "NTRU-HPS-2048-677",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/jschanck/ntru/tree/6d96ed37 reference implementation",
+      "kind": "kem",
+      "profile": "NTRU-HPS-4096-821",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/jschanck/ntru/tree/6d96ed37 reference implementation",
+      "kind": "kem",
+      "profile": "NTRU-HPS-4096-1229",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/jschanck/ntru/tree/6d96ed37 reference implementation",
+      "kind": "kem",
+      "profile": "NTRU-HRSS-701",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/jschanck/ntru/tree/6d96ed37 reference implementation",
+      "kind": "kem",
+      "profile": "NTRU-HRSS-1373",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "v1.9.2026.01.20 via https://github.com/openssh/openssh-portable/blob/master/sntrup761.c",
+      "kind": "kem",
+      "profile": "sntrup761",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/microsoft/PQCrypto-LWEKE/commit/a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "kind": "kem",
+      "profile": "FrodoKEM-640-AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/microsoft/PQCrypto-LWEKE/commit/a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "kind": "kem",
+      "profile": "FrodoKEM-640-SHAKE",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/microsoft/PQCrypto-LWEKE/commit/a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "kind": "kem",
+      "profile": "FrodoKEM-976-AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/microsoft/PQCrypto-LWEKE/commit/a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "kind": "kem",
+      "profile": "FrodoKEM-976-SHAKE",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/microsoft/PQCrypto-LWEKE/commit/a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "kind": "kem",
+      "profile": "FrodoKEM-1344-AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/microsoft/PQCrypto-LWEKE/commit/a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "kind": "kem",
+      "profile": "FrodoKEM-1344-SHAKE",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/microsoft/PQCrypto-LWEKE/commit/a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "kind": "kem",
+      "profile": "eFrodoKEM-640-AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/microsoft/PQCrypto-LWEKE/commit/a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "kind": "kem",
+      "profile": "eFrodoKEM-640-SHAKE",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/microsoft/PQCrypto-LWEKE/commit/a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "kind": "kem",
+      "profile": "eFrodoKEM-976-AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/microsoft/PQCrypto-LWEKE/commit/a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "kind": "kem",
+      "profile": "eFrodoKEM-976-SHAKE",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/microsoft/PQCrypto-LWEKE/commit/a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "kind": "kem",
+      "profile": "eFrodoKEM-1344-AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "https://github.com/microsoft/PQCrypto-LWEKE/commit/a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "kind": "kem",
+      "profile": "eFrodoKEM-1344-SHAKE",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS204",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "ML-DSA-44",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS204",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "ML-DSA-65",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS204",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "ML-DSA-87",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS204",
+      "input_mode": "external_mu",
+      "kind": "signature",
+      "profile": "ML-DSA-44-extmu",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS204",
+      "input_mode": "external_mu",
+      "kind": "signature",
+      "profile": "ML-DSA-65-extmu",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS204",
+      "input_mode": "external_mu",
+      "kind": "signature",
+      "profile": "ML-DSA-87-extmu",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "20211101 with PQClean patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "Falcon-512",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "20211101 with PQClean patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "Falcon-1024",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "20211101 with PQClean patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "Falcon-padded-512",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "20211101 with PQClean patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "Falcon-padded-1024",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round2",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "MAYO-1",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round2",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "MAYO-2",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round2",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "MAYO-3",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round2",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "MAYO-5",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdp-128-balanced",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdp-128-fast",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdp-128-small",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdp-192-balanced",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdp-192-fast",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdp-192-small",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdp-256-balanced",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdp-256-fast",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdp-256-small",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdpg-128-balanced",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdpg-128-fast",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdpg-128-small",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdpg-192-balanced",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdpg-192-fast",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdpg-192-small",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdpg-256-balanced",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdpg-256-fast",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "2.2 + PQClean and OQS patches",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "cross-rsdpg-256-small",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-1q7L10-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-1q7L10-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-1q31L3-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-1q31L3-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-1q31L10-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-1q31L10-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-1q127L3-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-1q127L3-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-1q127L10-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-1q127L10-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-3q7L10-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-3q7L10-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-3q31L3-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-3q31L3-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-3q31L10-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-3q31L10-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-3q127L3-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-3q127L3-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-3q127L10-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-3q127L10-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-5q7L10-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-5q7L10-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-5q31L3-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-5q31L3-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-5q31L10-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-5q31L10-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-5q127L3-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-5q127L3-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-5q127L10-aes",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "QRUOV-5q127L10-shake",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "OV-Is",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "OV-Ip",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "OV-III",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "OV-V",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "OV-Is-pkc",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "OV-Ip-pkc",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "OV-III-pkc",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "OV-V-pkc",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "OV-Is-pkc-skc",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "OV-Ip-pkc-skc",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "OV-III-pkc-skc",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "Round 3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "OV-V-pkc-skc",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_I_K",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_I_K_AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_I_B",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_I_B_AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_I_S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_I_S_AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_III_K",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_III_K_AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_III_B",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_III_B_AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_III_S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_III_S_AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_V_K",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_V_K_AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_V_B",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_V_B_AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_V_S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SNOVA_V_S_AES",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat1_gf16_fast_ct",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat1_gf16_fast_ot",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat1_gf16_short_ct",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat1_gf16_short_ot",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat1_gf2_shorter_ct",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat1_gf2_shorter_ot",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat3_gf16_fast_ct",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat3_gf16_fast_ot",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat3_gf16_short_ct",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat3_gf16_short_ot",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat3_gf2_shorter_ct",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat3_gf2_shorter_ot",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat5_gf16_fast_ct",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat5_gf16_fast_ot",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat5_gf16_short_ct",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat5_gf16_short_ot",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat5_gf2_shorter_ct",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "mqom3_cat5_gf2_shorter_ot",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SDitH3-L1-gf2-short",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SDitH3-L1-gf2-short-cipherpow",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SDitH3-L1-gf2-fast",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SDitH3-L1-gf2-fast-cipherpow",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SDitH3-L3-gf2-short",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SDitH3-L3-gf2-short-cipherpow",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SDitH3-L3-gf2-fast",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SDitH3-L3-gf2-fast-cipherpow",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SDitH3-L5-gf2-short",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SDitH3-L5-gf2-short-cipherpow",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SDitH3-L5-gf2-fast",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SDitH3-L5-gf2-fast-cipherpow",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SQIsign-p324-3",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SQIsign-p500-27",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "round3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SQIsign-p664-17",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0.3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "FAEST-128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0.3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "FAEST-128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0.3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "FAEST-EM-128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0.3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "FAEST-EM-128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0.3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "FAEST-192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0.3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "FAEST-192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0.3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "FAEST-EM-192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0.3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "FAEST-EM-192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0.3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "FAEST-256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0.3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "FAEST-256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0.3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "FAEST-EM-256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "3.0.3",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "FAEST-EM-256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_PURE_SHA2_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_PURE_SHA2_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_PURE_SHA2_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_PURE_SHA2_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_PURE_SHA2_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_PURE_SHA2_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_PURE_SHAKE_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_PURE_SHAKE_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_PURE_SHAKE_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_PURE_SHAKE_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_PURE_SHAKE_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_PURE_SHAKE_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_224_PREHASH_SHA2_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_224_PREHASH_SHA2_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_224_PREHASH_SHA2_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_224_PREHASH_SHA2_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_224_PREHASH_SHA2_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_224_PREHASH_SHA2_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_224_PREHASH_SHAKE_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_224_PREHASH_SHAKE_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_224_PREHASH_SHAKE_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_224_PREHASH_SHAKE_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_224_PREHASH_SHAKE_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_224_PREHASH_SHAKE_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_256_PREHASH_SHA2_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_256_PREHASH_SHA2_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_256_PREHASH_SHA2_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_256_PREHASH_SHA2_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_256_PREHASH_SHA2_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_256_PREHASH_SHA2_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_256_PREHASH_SHAKE_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_256_PREHASH_SHAKE_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_256_PREHASH_SHAKE_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_256_PREHASH_SHAKE_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_256_PREHASH_SHAKE_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_256_PREHASH_SHAKE_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_384_PREHASH_SHA2_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_384_PREHASH_SHA2_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_384_PREHASH_SHA2_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_384_PREHASH_SHA2_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_384_PREHASH_SHA2_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_384_PREHASH_SHA2_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_384_PREHASH_SHAKE_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_384_PREHASH_SHAKE_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_384_PREHASH_SHAKE_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_384_PREHASH_SHAKE_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_384_PREHASH_SHAKE_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_384_PREHASH_SHAKE_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_PREHASH_SHA2_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_PREHASH_SHA2_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_PREHASH_SHA2_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_PREHASH_SHA2_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_PREHASH_SHA2_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_PREHASH_SHA2_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_PREHASH_SHAKE_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_PREHASH_SHAKE_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_PREHASH_SHAKE_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_PREHASH_SHAKE_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_PREHASH_SHAKE_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_PREHASH_SHAKE_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_224_PREHASH_SHA2_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_224_PREHASH_SHA2_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_224_PREHASH_SHA2_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_224_PREHASH_SHA2_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_224_PREHASH_SHA2_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_224_PREHASH_SHA2_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_256_PREHASH_SHA2_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_256_PREHASH_SHA2_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_256_PREHASH_SHA2_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_256_PREHASH_SHA2_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_256_PREHASH_SHA2_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_256_PREHASH_SHA2_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_224_PREHASH_SHA2_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_224_PREHASH_SHA2_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_224_PREHASH_SHA2_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_224_PREHASH_SHA2_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_224_PREHASH_SHA2_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_224_PREHASH_SHA2_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_224_PREHASH_SHAKE_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_224_PREHASH_SHAKE_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_224_PREHASH_SHAKE_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_224_PREHASH_SHAKE_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_224_PREHASH_SHAKE_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_224_PREHASH_SHAKE_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_256_PREHASH_SHA2_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_256_PREHASH_SHA2_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_256_PREHASH_SHA2_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_256_PREHASH_SHA2_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_256_PREHASH_SHA2_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_256_PREHASH_SHA2_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_256_PREHASH_SHAKE_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_256_PREHASH_SHAKE_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_256_PREHASH_SHAKE_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_256_PREHASH_SHAKE_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_256_PREHASH_SHAKE_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_256_PREHASH_SHAKE_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_384_PREHASH_SHA2_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_384_PREHASH_SHA2_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_384_PREHASH_SHA2_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_384_PREHASH_SHA2_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_384_PREHASH_SHA2_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_384_PREHASH_SHA2_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_384_PREHASH_SHAKE_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_384_PREHASH_SHAKE_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_384_PREHASH_SHAKE_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_384_PREHASH_SHAKE_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_384_PREHASH_SHAKE_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_384_PREHASH_SHAKE_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_512_PREHASH_SHA2_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_512_PREHASH_SHA2_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_512_PREHASH_SHA2_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_512_PREHASH_SHA2_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_512_PREHASH_SHA2_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_512_PREHASH_SHA2_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_512_PREHASH_SHAKE_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_512_PREHASH_SHAKE_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_512_PREHASH_SHAKE_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_512_PREHASH_SHAKE_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_512_PREHASH_SHAKE_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHA3_512_PREHASH_SHAKE_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_128_PREHASH_SHA2_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_128_PREHASH_SHA2_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_128_PREHASH_SHA2_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_128_PREHASH_SHA2_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_128_PREHASH_SHA2_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_128_PREHASH_SHA2_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_128_PREHASH_SHAKE_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_128_PREHASH_SHAKE_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_128_PREHASH_SHAKE_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_128_PREHASH_SHAKE_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_128_PREHASH_SHAKE_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_128_PREHASH_SHAKE_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_256_PREHASH_SHA2_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_256_PREHASH_SHA2_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_256_PREHASH_SHA2_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_256_PREHASH_SHA2_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_256_PREHASH_SHA2_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_256_PREHASH_SHA2_256F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_256_PREHASH_SHAKE_128S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_256_PREHASH_SHAKE_128F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_256_PREHASH_SHAKE_192S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_256_PREHASH_SHAKE_192F",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_256_PREHASH_SHAKE_256S",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm_revision": "FIPS205",
+      "input_mode": "message",
+      "kind": "signature",
+      "profile": "SLH_DSA_SHAKE_256_PREHASH_SHAKE_256F",
+      "stage": "complete",
+      "status": "pass"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "same_provider_roundtrip",
+  "stateful_signatures": {
+    "disabled": [
+      "XMSS-SHA2_10_256",
+      "XMSS-SHA2_16_256",
+      "XMSS-SHA2_20_256",
+      "XMSS-SHAKE_10_256",
+      "XMSS-SHAKE_16_256",
+      "XMSS-SHAKE_20_256",
+      "XMSS-SHA2_10_512",
+      "XMSS-SHA2_16_512",
+      "XMSS-SHA2_20_512",
+      "XMSS-SHAKE_10_512",
+      "XMSS-SHAKE_16_512",
+      "XMSS-SHAKE_20_512",
+      "XMSS-SHA2_10_192",
+      "XMSS-SHA2_16_192",
+      "XMSS-SHA2_20_192",
+      "XMSS-SHAKE256_10_192",
+      "XMSS-SHAKE256_16_192",
+      "XMSS-SHAKE256_20_192",
+      "XMSS-SHAKE256_10_256",
+      "XMSS-SHAKE256_16_256",
+      "XMSS-SHAKE256_20_256",
+      "XMSSMT-SHA2_20/2_256",
+      "XMSSMT-SHA2_20/4_256",
+      "XMSSMT-SHA2_40/2_256",
+      "XMSSMT-SHA2_40/4_256",
+      "XMSSMT-SHA2_40/8_256",
+      "XMSSMT-SHA2_60/3_256",
+      "XMSSMT-SHA2_60/6_256",
+      "XMSSMT-SHA2_60/12_256",
+      "XMSSMT-SHAKE_20/2_256",
+      "XMSSMT-SHAKE_20/4_256",
+      "XMSSMT-SHAKE_40/2_256",
+      "XMSSMT-SHAKE_40/4_256",
+      "XMSSMT-SHAKE_40/8_256",
+      "XMSSMT-SHAKE_60/3_256",
+      "XMSSMT-SHAKE_60/6_256",
+      "XMSSMT-SHAKE_60/12_256",
+      "LMS_SHA256_H5_W1",
+      "LMS_SHA256_H5_W2",
+      "LMS_SHA256_H5_W4",
+      "LMS_SHA256_H5_W8",
+      "LMS_SHA256_H10_W1",
+      "LMS_SHA256_H10_W2",
+      "LMS_SHA256_H10_W4",
+      "LMS_SHA256_H10_W8",
+      "LMS_SHA256_H15_W1",
+      "LMS_SHA256_H15_W2",
+      "LMS_SHA256_H15_W4",
+      "LMS_SHA256_H15_W8",
+      "LMS_SHA256_H20_W1",
+      "LMS_SHA256_H20_W2",
+      "LMS_SHA256_H20_W4",
+      "LMS_SHA256_H20_W8",
+      "LMS_SHA256_H25_W1",
+      "LMS_SHA256_H25_W2",
+      "LMS_SHA256_H25_W4",
+      "LMS_SHA256_H25_W8",
+      "LMS_SHA256_H5_W8_H5_W8",
+      "LMS_SHA256_H10_W4_H5_W8",
+      "LMS_SHA256_H10_W8_H5_W8",
+      "LMS_SHA256_H10_W2_H10_W2",
+      "LMS_SHA256_H10_W4_H10_W4",
+      "LMS_SHA256_H10_W8_H10_W8",
+      "LMS_SHA256_H15_W8_H5_W8",
+      "LMS_SHA256_H15_W8_H10_W8",
+      "LMS_SHA256_H15_W8_H15_W8",
+      "LMS_SHA256_H20_W8_H5_W8",
+      "LMS_SHA256_H20_W8_H10_W8",
+      "LMS_SHA256_H20_W8_H15_W8",
+      "LMS_SHA256_H20_W8_H20_W8"
+    ],
+    "enabled": [],
+    "reason": "Requires key-state tracking and persistence",
+    "status": "unexercised"
+  },
+  "status": "pass",
+  "pqtandem_version": "0.2.0",
+  "started_at": "2026-12-12T01:03:07Z"
+}

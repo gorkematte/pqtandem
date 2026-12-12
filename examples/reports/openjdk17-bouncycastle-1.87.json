@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "algorithm": "LMS",
+      "detail": null,
+      "family": "LMS",
+      "parameters": "LMS_SHA256_M32_H5 / LMOTS_SHA256_N32_W4",
+      "provider": "BC",
+      "provider_version": "1.87",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm": "LMS",
+      "detail": null,
+      "family": "HSS",
+      "parameters": "L=2, both levels LMS_SHA256_M32_H5 / LMOTS_SHA256_N32_W4",
+      "provider": "BC",
+      "provider_version": "1.87",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm": "XMSS",
+      "detail": null,
+      "family": "XMSS",
+      "parameters": "XMSS-SHA2_10_256",
+      "provider": "BC",
+      "provider_version": "1.87",
+      "stage": "complete",
+      "status": "pass"
+    },
+    {
+      "algorithm": "XMSSMT",
+      "detail": null,
+      "family": "XMSS^MT",
+      "parameters": "XMSSMT-SHA2_20/4_256",
+      "provider": "BC",
+      "provider_version": "1.87",
+      "stage": "complete",
+      "status": "pass"
+    }
+  ],
+  "java_version": "17.0.20.1+1-1-24.04-Ubuntu",
+  "operation": "stateful-signatures",
+  "provider": "BC",
+  "provider_jar_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+  "provider_version": "1.87",
+  "schema_version": 1,
+  "status": "pass",
+  "pqtandem_version": "0.2.0",
+  "started_at": "2026-12-12T01:03:29Z"
+}
